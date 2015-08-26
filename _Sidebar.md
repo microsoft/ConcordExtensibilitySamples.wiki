@@ -1,6 +1,6 @@
 [Home](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki)
 
-Concord at a high level:
+Concord Documentation:
 * [Overview](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Overview)
 * [Concord Architecture](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture)
 * [Component Discovery and Configuration](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-discovery-and-configuration)

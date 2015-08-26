@@ -5,6 +5,7 @@ Concord at a high level:
 * [Concord Architecture](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture)
 * [Component Discovery and Configuration](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-discovery-and-configuration)
 * [Component Levels](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels)
+* [Navigating the Concord API](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Navigating-the-Concord-API)
 
 Samples:
 * [Hello World](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample)

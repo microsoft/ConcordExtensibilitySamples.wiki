@@ -23,7 +23,8 @@ There are two general rules to follow when selecting a component level:
 | Breakpoint Manager | 9,994,000 |
 | IDE Expression Evaluation | 9,992,000 |
 | Symbol Stack Walkers – stack walkers that need access to symbols | 9,991,000 |
-| IDE SymbolProvider - Components which provide symbol information to rest of the debugger. The symbol path  |should not be used below this level.  | 1,999,000 |
+| IDE SymbolProvider - Components which provide symbol information to rest of the debugger. The symbol path should not be used below this level.  | 1,999,000 |
+
 
 
 **Target Computer Component Levels (Values < 99,999):**
@@ -39,6 +40,6 @@ There are two general rules to follow when selecting a component level:
 | Custom Debug Monitor – Reserved for third party debug monitors which wish to make use of services provided by the standard debug monitors. | 40,500 |
 | Runtime Debug Monitor - Provides data inspection and execution control for managed/native/script code | 40,000 |
 | Base Debug Monitor | 10,000 |
-| Base Debug Monitor Services – provides utility services to base debug monitors (ex: process creation) as well as pre-debugging services (ex: process enumeration) | 10,000 |
+| Base Debug Monitor Services – provides utility services to base debug monitors (ex: process creation) as well as pre-debugging services (ex: process enumeration) | 1,000 |
 
 

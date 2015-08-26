@@ -7,6 +7,8 @@ Concord at a high level:
 * [Component Levels](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels)
 * [Navigating the Concord API](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Navigating-the-Concord-API)
 * [Concord Threading Model](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Threading-Model)
+* [Data Container API](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Data-Container-API)
+* [Creating and Closing Objects](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Creating-and-Closing-Objects)
 
 Samples:
 * [Hello World](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample)

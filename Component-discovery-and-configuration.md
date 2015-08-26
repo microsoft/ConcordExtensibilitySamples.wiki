@@ -5,7 +5,7 @@ Concord dynamically discovers the set of components which are available when it 
 Configuration files contain the following information:
 * It contains a GUID to identify the component. Use a GUID generation tool (ex: Tools->Create GUID in Visual Studio) to create a new value.
 * It contains the information needed to load the implementation class(es) in the component. If the class is implemented in native code, this is the name of the dll, and the CLSID value. If the class is implemented in managed code, this is the assembly and class name.
-* It contains the _component level_ that the component will load at.
+* It contains the [component level](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels) that the component will load at.
 * It contain the set of interfaces that each class implements, along with filters to indicate the scenarios where the class loads.
 
 

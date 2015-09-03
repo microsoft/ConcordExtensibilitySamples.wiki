@@ -18,7 +18,7 @@ Responsible for managing the various user-level breakpoint requests. It will mat
 Responsible for walking call stacks through x86 code which has a PDB loaded. It will use data from the PDB and the stack walk APIs from the MSDIA dll to walk the call stack.
 
 ## Expression Evaluators
-TODO
+The [Expression Evaluator](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Expression-Evaluators-Overview) (EE) allow the debugger to communicate with the user in the language the program being debugged was written against. The EE is responsible for populating data for the various inspections windows (Watch, Locals, Quick Watch, Immediate, and DataTips) and formats data such as stack frames, method names, variable names, and variable values.
 
 ## PDB Symbol Provider
 Responsible for loading PDB files, implementing the Concord symbol provider API using information in these PDB files, and for providing the MSDIA API to other Concord components. The Concord symbol provider API covers a few common symbol operations that various other Concord components need such as mapping between source lines and symbols. For more advanced scenarios, such as the data inspection needs of the PDB stack walker and the C++ EE, the PDB Symbol Provider will instead provide the MSDIA interfaces.
@@ -30,7 +30,7 @@ In many cases, such as managed code running under the .NET runtime, or native co
 Responsible for coordinating stepping operations across the various runtime environments loaded in the target process.
 
 ## CLR Inspector
-TODO
+The CLR Inspector is used when debugging .NET applications and is responsible for communicating with the CLR's debugging API (mscordbi). It also has intimate knowledge of .NET IL, runtime, and framework. This enables many of the features available when debugging managed code.
 
 ## Managed DM
 This is the Debug Monitor (DM) responsible for inspecting low-level state, and controlling execution of managed code running in the target process. Debug monitors are the lowest-level debugging components in the Concord architecture. There are two categories of debug monitor:

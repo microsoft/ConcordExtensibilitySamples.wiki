@@ -10,6 +10,9 @@ Concord Documentation:
 * [Data Container API](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Data-Container-API)
 * [Creating and Closing Objects](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Creating-and-Closing-Objects)
 * [AddRef/Release-Semantics](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics)
+* [Expression Evaluators (EEs)](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Expression-Evaluators-Overview)
+ * [.NET language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators)
+ * [Native language or interpreter EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-or-Interpreter-Expression-Evaluators)
 
 Samples:
 * [Hello World](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample)

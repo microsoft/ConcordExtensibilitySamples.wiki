@@ -1,6 +1,6 @@
 [Home](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki)
 
-Concord Documentation:
+**Concord Documentation:**
 * [Overview](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Overview)
 * [Concord Architecture](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture)
 * [Component Discovery and Configuration](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-discovery-and-configuration)
@@ -14,6 +14,6 @@ Concord Documentation:
  * [.NET language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators)
  * [Native language or interpreter EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-or-Interpreter-Expression-Evaluators)
 
-Samples:
+**Samples:**
 * [Hello World](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample)
 * [Managed Expression Evaluator](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Managed-Expression-Evaluator-Sample)

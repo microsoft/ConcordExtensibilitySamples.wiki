@@ -10,7 +10,7 @@ Given a stack frame and a set of flags that indicate the user’s options (wheth
 Given the instruction address for a piece of code, obtain the formatted name for the function located at that address, in other words, the function column of the breakpoints window (`IDkmLanguageInstructionDecoder.GetMethodName`).
 
 #### Locals Window
-Given a stack frame, obtain the list of local variables and their values for display in the Locals window (`IDkmLanguageExpressionEvaluator.GetFrameLocals`).
+Given a stack frame, obtain the list of local variables and their values for display in the Locals window (`IDkmLanguageExpressionEvaluator.GetFrameLocals` for languages that compile to native code or `IDkmClrExpressionCompiler.GetClrLocalVariableQuery` for .NET languages).
 
 #### All EE windows (Watch, Quick Watch, Locals, Immediate, and datatips)
 * Given a string of text that contains an expression to evaluate, evaluate the expression and obtain display strings for the value and type of the expression (`IDkmLanguageExpressionEvaluator.EvaluateExpression` for languages that compile to native code or `IDkmClrExpressionCompiler.CompileExpression` for .NET languages).
@@ -25,3 +25,6 @@ When binding a function breakpoint, parse the location text and obtain the code 
 
 #### Debugger Automation (DTE)
 Stack frame return types (`IDkmLanguageInstructionDecoder.GetReturnType`) and arguments (for native languages, `IDkmLanguageExpressionEvaluator.GetFrameArguments`).
+
+## Writing an Expression Evaluator
+If you have written a compiler and you want it to work seamlessly with the Visual Debugger, you'll want to write an EE.  If your compiler compiles down to native/machine code, look at the section [Native Expression Evaluators](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-or-Interpreter-Expression-Evaluators).  If your compiler targets .NET look at the section [.NET Expression Evaluators](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators).

@@ -30,7 +30,7 @@ In many cases, such as managed code running under the .NET runtime, or native co
 Responsible for coordinating stepping operations across the various runtime environments loaded in the target process.
 
 ## CLR Inspector
-The CLR Inspector is used when debugging .NET applications and is responsible for communicating with the CLR's debugging API (mscordbi). It also has intimate knowledge of .NET IL, runtime, and framework. This enables many of the features available when debugging managed code.
+The CLR Inspector is used when debugging .NET applications and is responsible for communicating with the CLR's debugging API (mscordbi). It also has intimate knowledge of IL, the runtime, and the .NET framework library. This enables many of the features available when debugging managed code. Some examples of these features are: Step into specific, exception decoding, stepping over await statements, and populating the Tasks window.
 
 ## Managed DM
 This is the Debug Monitor (DM) responsible for inspecting low-level state, and controlling execution of managed code running in the target process. Debug monitors are the lowest-level debugging components in the Concord architecture. There are two categories of debug monitor:

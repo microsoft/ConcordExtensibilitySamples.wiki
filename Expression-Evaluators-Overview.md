@@ -18,7 +18,7 @@ Given a stack frame, obtain the list of local variables and their values for dis
 * Given a value, obtain a list of optional flags and attributes, such as whether the value is editable, represents a class, etc.  Such attributes are used in the UI to display various special icons associated with the attributes.
 * Given a value, obtain an “editable value” string.  When you double-click on the value column to edit, this is the default text that appears.
 * Assign a value to the result of another expression when the user types something in the value column and hits enter 
-* Given a value, obtain the list of child values to show when the value gets expanded (for native lanugages, `IDkmLanguageExpressionEvaluator.GetChildren).
+* Given a value, obtain the list of child values to show when the value gets expanded (for native lanugages, `IDkmLanguageExpressionEvaluator.GetChildren`).
 
 #### Breakpoint Binding
 When binding a function breakpoint, parse the location text and obtain the code location that the user is referring to (`IDkmRuntimeFunctionResolver.EnableResolution`)

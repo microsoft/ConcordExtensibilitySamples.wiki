@@ -26,9 +26,9 @@ Generally, supporting a new language requires implementing the following interfa
 
 | Interface | Purpose |
 | --------- | ------- |
-| `IDkmClrExpressionCompiler` | Components implementing this interface are used to generate executable PE blobs using the compiler for the current language. |
-| `IDkmClrFormatter` | Components implementing this interface are used to convert `DkmClrValues` into value and type strings appropriate for the current language. |
-| `IDkmLanguageFrameDecoder` | Components implementing this interface are used to format frames of the call stack into the strings that are visible for each row of the Call Stack window. |
+| [`IDkmClrExpressionCompiler`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#idkmclrexpressioncompiler) | Components implementing this interface are used to generate executable PE blobs using the compiler for the current language. |
+| [`IDkmClrFormatter`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#idkmclrformatter) | Components implementing this interface are used to convert `DkmClrValues` into value and type strings appropriate for the current language. |
+| [`IDkmLanguageFrameDecoder`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#idkmlanguageframedecoder) | Components implementing this interface are used to format frames of the call stack into the strings that are visible for each row of the Call Stack window. |
 
 ### IDkmClrExpressionCompiler
 For the purpose of discussing this interface, assume we are stopped at the "return" statement in the following C# function:
@@ -81,4 +81,17 @@ An inspection query can be created by calling `DkmCompiledClrInspectionQuery.Cre
 1. Type Modifier Flags: Any additional type modifiers for the value ("None" or "Constant" for example). This value is used by the debugger to select the icon to show for the value in the inspection windows.
 1. DkmClrCustomTypeInfo: This is an optional parameter that can be used to pass additional information about the value type to the formatter. *This is used in C# to support dynamic types. 'dynamic' is not a .NET type and the actual metadata type is System.Object. The C# Expression Compiler passes information to its Result Provider about which types are dynamic using `DkmCustomDataContainer`.*
 
+#### CompileAssignment
 #### GetClrLocalVariableQuery
+
+### IDkmClrFormatter
+
+#### GetValueString
+#### GetTypeName
+#### HasUnderlyingString
+#### GetUnderlyingString
+
+### IDkmLanguageFrameDecoder
+
+#### GetFrameName
+#### GetFrameReturnType

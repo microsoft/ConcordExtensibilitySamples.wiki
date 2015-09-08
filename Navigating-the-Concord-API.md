@@ -12,7 +12,17 @@ This is the process being debugged. Some of the more important information it co
 
 A DkmProcess can only be created by a Base Debug Monitor.
 
+### DkmModuleInstance
+A module instance represents an executable section of code that has been loaded into the process being debugged. When debugging Native code or .NET code, a module instance corresponds to a .dll or .exe file.
+
+A DkmModuleInstance can only be created by a Runtime or Base Debug Monitor.
+
 ### DkmRuntimeInstance
-The runtime instance corresponds to a 'runtime' being debugged.  Example runtimes are [native](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture#native-dm) (`DkmNativeRuntimeInstance`) and the [CLR](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture#managed-dm) (`DkmClrRuntimeInstance`).  There is also a 'DkmCustomRuntimeInstance' that can be used to write Debug Monitors for other types of runtimes.  An interpreter is an example of a runtime that can be debugged.  Each runtime (and 'DkmRuntimeInstance') maps to a specific Runtime Debug Monitor and serves as a gateway to the debug monitor that other components can call.
+The runtime instance corresponds to a 'runtime' being debugged.  Example runtimes are [native](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture#native-dm) (`DkmNativeRuntimeInstance`) and the [CLR](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture#managed-dm) (`DkmClrRuntimeInstance`).  There is also a `DkmCustomRuntimeInstance` that can be used to write Debug Monitors for other types of runtimes.  An interpreter is an example of a runtime that can be debugged.  Each runtime (and `DkmRuntimeInstance`) maps to a specific Runtime Debug Monitor and serves as a gateway to the debug monitor that other components can call.
 
 A DkmRuntimeInstance can only be created by a Runtime Debug Monitor
+
+### DkmThread
+A thread in the process being debugged.
+
+A DkmThread can only be created by a Base Debug Monitor

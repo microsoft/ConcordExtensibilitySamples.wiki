@@ -21,6 +21,8 @@ When the user evaluates an expression in the Watch window, for example `a + 1`, 
 1. The "Result Formatter" is selected by the Dispatcher based on the vsdconfig information in the same way that the Expression Compiler is selected.  If there is no suitable Result Formatter, C#'s formatter is used.
 1. The result in then routed by the Dispatcher back through the "Managed EE" and then to the UI.
 
+The Watch window, Quick Watch window, Autos window, Immediate window, and DataTips all follow this same workflow.  The Locals window uses a similar workflow (more information below...)
+
 ## Adding support for new languages
 Generally, supporting a new language requires implementing the following interfaces (see below the table for more explanation about each interface:
 
@@ -83,7 +85,7 @@ An inspection query can be created by calling `DkmCompiledClrInspectionQuery.Cre
 #### CompileAssignment
 This method is similar to CompileExpression, but it is used when the user edits a value from one of the variable inspection windows.  Using the same example C# code above, assume the user edits the value of "local1" in the Locals window and enters the text "99".  Eventually the Dispatcher will call `IDkmClrExpressionCompiler.CompileAssignment`.  The input is the expression "99", the current instruction address, a DkmEvaluationResult (this is the result of the evaluation to get the value of "local1").  The output is an error message or compiled inspection query - same as CompileExpression.
 
-The Expression should generate a PE file with code to assign the given expression to the previous evaluation result (The L-Value).  Typically the compiler will use `DkmEvaluationResult.FullName` to get an L-Value string and compile something to the effect of `local1 = 99'.  The PE file should end up with code equivalent to:
+The Expression should generate a PE file with code to assign the given expression to the previous evaluation result (The L-Value).  Typically the compiler will use `DkmEvaluationResult.FullName` to get an L-Value string and compile something to the effect of `local1 = 99`.  The PE file should end up with code equivalent to:
 ```
 .class public QueryClass
 {

@@ -1,7 +1,7 @@
 ## Overview
 "Iris" is a language that will look familiar to Pascal programmers.  It has the following design goals:
 
-1. Ability to compile programs that are complex enough to be interesting.
+1. Expressive enough to write interesting programs.
 1. Language is imperative.
 1. Easy to integrate with the debugger as a sample.
 1. As simple as possible while achieving the above goals.
@@ -64,3 +64,6 @@ Iris allow interchanging back ends for emitting different types of code.  Each b
 
 ### Import System
 In order to integrate with the debugger, Iris must have the ability to import metadata into its symbol table.  Iris uses `System.Reflection.Metadata` as the metadata reader and implements an intermediate type system to covert from the rich .NET type system into the compiler's very limited type system.
+
+## Command Line
+The command line compiler for Iris is named "ic".  It is built as part of Iris.sln in the Iris directory.  To see the options for the compiler, run "ic" without any arguments.  There is also a [build.cmd](https://github.com/Microsoft/ConcordExtensibilitySamples/blob/master/Iris/Programs/build.cmd) file in the repo to build all ".iris" files in the Iris/Programs directory.

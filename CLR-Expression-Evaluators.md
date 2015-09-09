@@ -45,7 +45,7 @@ For the purpose of discussing this interface, assume we are stopped at the "retu
 #### CompileExpression:
 This method is used to convert a textual expression and context information into a PE blob that represents the compiled expression.  This method is called when the user evaluates from the Watch, Quick Watch, Immediate windows, hovers over values in the editor (DataTips), or sets a conditional breakpoint.
 
-To see how this method works, say the user types "local1 + 10" into the Watch window.  Eventually the Dispatcher will call IDkmClrExpressionCompiler.CompileExpression.  The input is the expression (`DkmLanguageExpression`) and the current instruction address (`DkmClrInstructionAddress`).  There is also some context information about the evaluation (`DkmInspectionContext`).  **If CompileExpression is called to compile a breakpoint condition, this context information will be null**.  The output is an error message in case of compile error and a compiled inspection query (`DkmCompiledClrInspectionQuery`) if the compilation was successful.  One of the two output values should be set.
+To see how this method works, say the user types "local1 + 10" into the Watch window.  Eventually the Dispatcher will call `IDkmClrExpressionCompiler.CompileExpression`.  The input is the expression (`DkmLanguageExpression`) and the current instruction address (`DkmClrInstructionAddress`).  There is also some context information about the evaluation (`DkmInspectionContext`).  **If CompileExpression is called to compile a breakpoint condition, this context information will be null**.  The output is an error message in case of compile error and a compiled inspection query (`DkmCompiledClrInspectionQuery`) if the compilation was successful.  One of the two output values should be set.
 
 The inspection query contains a PE file with code like the following in it:
 ```
@@ -82,14 +82,105 @@ An inspection query can be created by calling `DkmCompiledClrInspectionQuery.Cre
 1. DkmClrCustomTypeInfo: This is an optional parameter that can be used to pass additional information about the value type to the formatter. *This is used in C# to support dynamic types. 'dynamic' is not a .NET type and the actual metadata type is System.Object. The C# Expression Compiler passes information to its Result Provider about which types are dynamic using `DkmCustomDataContainer`.*
 
 #### CompileAssignment
+This method is similar to CompileExpression, but it is used when the user edits a value from one of the variable inspection windows.  Using the same example C# code above, assume the user edits the value of "local1" in the Locals window and enters the text "99".  Eventually the Dispatcher will call `IDkmClrExpressionCompiler.CompileAssignment`.  The input is the expression "99", the current instruction address, a DkmEvaluationResult (this is the result of the evaluation to get the value of "local1").  The output is an error message or compiled inspection query - same as CompileExpression.
+
+The Expression should generate a PE file with code to assign the given expression to the previous evaluation result (The L-Value).  Typically the compiler will use `DkmEvaluationResult.FullName` to get an L-Value string and compile something to the effect of `local1 = 99'.  The PE file should end up with code equivalent to:
+```
+.class public QueryClass
+{
+   .method public hidebysig static void QueryMethod(int32 arg1) cil managed
+   {
+      .locals init ([0]int32 local1)
+      ldc.i4.s 99
+      stloc.0
+      ret
+   }
+}
+```
+
+The Expression Compiler should create a DkmClrInspectionQuery as described in the CompileExpression section.
+
 #### GetClrLocalVariableQuery
+This method is used when the user views the Locals window or an extension uses the DTE to get local variables or arguments.  The input to this method is an inspection context, instruction address for the current location, and a boolean parameter to indicate if only arguments were requested.  The return value is a 'DkmCompiledClrLocalsQuery'.
+
+As an example, assume we are stopped in this code:
+```C#
+        private static string Func(int arg1, int arg2)
+        {
+            int local1 = arg1 + arg2;
+            string local2 = "Hello";
+
+            return local2 + local1.ToString();
+        }
+```
+
+In this case, the Expression Compiler will generate a PE file similar to:
+```
+.class public QueryClass
+{
+   .method public hidebysig static int32 M1(int32 arg1, int32 arg2) cil managed
+   {
+      .locals init ([0]int32 local1, [1]string local2)
+      ldarg.0
+   }
+   .method public hidebysig static int32 M2(int32 arg1, int32 arg2) cil managed
+   {
+      .locals init ([0]int32 local1, [1]string local2)
+      ldarg.1
+   }
+   .method public hidebysig static int32 M3(int32 arg1, int32 arg2) cil managed
+   {
+      .locals init ([0]int32 local1, [1]string local2)
+      ldloc.0
+   }
+   .method public hidebysig static string M4(int32 arg1, int32 arg2) cil managed
+   {
+      .locals init ([0]int32 local1, [1]string local2)
+      ldloc.1
+   }
+}
+```
+
+The parameters to `DkmCompiledClrLocalsQuery.Create` are similar to the parameters for `DkmCompiledClrInspectionQuery.Create`.  The difference is that instead of a method name parameter, there is a read only collection of `DkmClrLocalVariableInfo`.  `DkmClrLocalVariableInfo` is a pairing of a variable name along with the query method to get the value of the variable.  It also contains custom type information, full name, and result category.  These values should be the same as what `CompileExpression` would set if evaluating the variable directly.
 
 ### IDkmClrFormatter
+Implementing this interface allows components to customize the way values are displayed in the variable inspection windows.
+C#'s implementation does the following:
+
+1. Formats numeric values using the "0x..." syntax when hex display is enabled.
+1. Escapes special characters in strings using the C# backslash syntax and wraps strings in quotes.
+1. Renames some .NET type names to their C# equivalents (Examples: "System.Int32" -> "int", "System.Boolean" -> "bool").
+
+The methods on `IDkmClrFormatter` are `GetValueString`, `GetTypeName`, `HasUnderlyingString`, and `GetUnderlyingString`
 
 #### GetValueString
+This method gets the string value to display to the user given a raw value.  The parameters are:
+
+1. DkmClrValue: This is the raw value that resulted from executing the inspection query.  If the value can be directly marshalled from the debuggee process to the debugger process, `DkmClrValue.HostObjectValue` will contain the marshalled value.  For example if the value is an int32, `DkmClrValue.HostObjectValue` will be a boxed int32.  The debugger can marshal all primitive types and a few non-primitive types (like System.Decimal).
+1. DkmInspectionContext: Contains information about the context of the evaluation.  The context contains some formatting specific information like the display radix and evaluation flags like `DkmEvaluationFlags.NoQuotes`.
+1. Format specifiers: If your Expression Compiler outputs format specifiers beyond those already understood by the debugger, the debugger will pass them in this parameter.
+
+If there was an error executing the query, `DkmClrValue.ValueFlags` will have the `DkmClrValueFlags.Error` bit set.  In this case `GetValueString`, should cast `DkmClrValue.HostObjectValue` to a string and return that.
+
 #### GetTypeName
-#### HasUnderlyingString
+This method gets the string value to display given a raw type.  The parameters are:
+
+1. DkmInspectionContext: Contains information about the context of the evaluation.  It's unlikely that GetTypeName will need to bother with it, but the Dispatcher needs to have it as a parameter to route the `GetTypeName` call to the correct formatter.
+1. DkmClrType: The type to get the value for.  More information below...
+1. DkmClrCustomTypeInfo: If your expression compiler emitted custom information about this type, this parameter contains that information.
+1. Format specifiers: If your Expression Compiler outputs format specifiers beyond those already understood by the debugger, the debugger will pass them in this parameter.
+
+**Information about DkmClrType:**
+
+DkmClrType contains the information needed to uniquely identify a type, but has very little functionality beyond that.  If your Formatter is written in C++, you'll need access to a metadata reader (IMetadataImport will work).  You can access the raw metadata blocks using `DkmClrModuleInstance.GetMetadataBytesPtr()` and open the reader against the raw blocks.
+
+If your Formatter is written in C#, you can use the debugger's metadata reader and type system.  The debugger's type system is named LMR and lives in the namespace `Microsoft.VisualStudio.Debugger.Metadata`.  You can get the LMR type by calling `DkmClrValue.GetLmrType()`.  A LMR type is very similar to `System.Type` and for the most part you can use LMR as you would use Reflection. 
+
 #### GetUnderlyingString
+Gets the raw string to show in the string/xml/html visualizer. Most formatter implementations can delegate to the C# implementation by calling `DkmClrValue.GetUnderlyingString(inspectionContext)`.
+
+#### HasUnderlyingString
+This method determines if a value has an underlying string. If this method returns true, the debugger will show a "Magnifying Glass" icon in the UI. Clicking it will allow the user to select a string visualizer. Most formatter implementations can delegate to the C# implementation by calling `DkmClrValue.HasUnderlyingString(inspectionContext)`.
 
 ### IDkmLanguageFrameDecoder
 

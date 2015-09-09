@@ -183,6 +183,18 @@ Gets the raw string to show in the string/xml/html visualizer. Most formatter im
 This method determines if a value has an underlying string. If this method returns true, the debugger will show a "Magnifying Glass" icon in the UI. Clicking it will allow the user to select a string visualizer. Most formatter implementations can delegate to the C# implementation by calling `DkmClrValue.HasUnderlyingString(inspectionContext)`.
 
 ### IDkmLanguageFrameDecoder
+Implementing this interface allows components to customize the way stack frames are displayed in the debugger UI.
 
 #### GetFrameName
+This method generates the string value to display in the Call Stack window (or other debugger UI) for a stack frame.
+
+GetFrameName takes the following parameters:
+
+1. DkmInspectionContext: Contains information about the context of the evaluation. This is required to get parameter values - if the `DkmVariableInfoFlags` parameter has the `DkmVariableInfoFlags.Values` bit set.
+1. DkmWorkList: The worklist this asynchronous operation is part of. It should be passed to any other asynchronous Concord API calls that GetFrameName needs to call.
+1. DkmStackWalkFrame: This is the raw stack frame from the debug monitor. It contains an instruction address that can be used to find the code location for this frame.  `GetFrameName` should return the name of the method this code location is within.
+1. DkmVariableInfoFlags: Contains flags indicating how the stack frame should be formatted. When GetFrameName is called to populate a row the Call Stack window, the flags reflect the options the user has checked in the context menu.
+1. Completion Routine: This delegate **_must_** be called when GetFrameName is done. Failure to call the completion routine will cause the debugger to hang.
+
 #### GetFrameReturnType
+GetFrameReturnType can be called from the debugger automation APIs and should return the name of the frame's return type.  The parameters and usage are similar to GetFrameName.

@@ -63,7 +63,7 @@ The front end of the Iris compiler uses a recursive decent parser.  For simplici
 Iris allow interchanging back ends for emitting different types of code.  Each back end is an implementation of [`IEmitter`](https://github.com/Microsoft/ConcordExtensibilitySamples/blob/master/Iris/IrisCompiler/BackEnd/IEmitter.cs).  There is an emitter for PE files and an emitter that writes out textual CIL code.
 
 ### Import System
-In order to integrate with the debugger, Iris must have the ability to import metadata into its symbol table.  Iris uses `System.Reflection.Metadata` as the metadata reader and implements an intermediate type system to covert from the rich .NET type system into the compiler's very limited type system.
+In order to integrate with the debugger, Iris must have the ability to import metadata into its symbol table.  Iris uses `System.Reflection.Metadata` as the metadata reader and implements an intermediate type system to convert between the rich .NET type system and the compiler's very limited type system.
 
 ## Command Line
 The command line compiler for Iris is named "ic".  It is built as part of Iris.sln in the Iris directory.  To see the options for the compiler, run "ic" without any arguments.  There is also a [build.cmd](https://github.com/Microsoft/ConcordExtensibilitySamples/blob/master/Iris/Programs/build.cmd) file in the repo to build all ".iris" files in the Iris/Programs directory.

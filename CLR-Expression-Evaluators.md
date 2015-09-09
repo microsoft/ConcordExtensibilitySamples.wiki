@@ -40,7 +40,6 @@ For the purpose of discussing this interface, assume we are stopped at the "retu
         }
 ```
 
-`IDkmClrExpressionCompiler` has 3 methods:
 
 #### CompileExpression:
 This method is used to convert a textual expression and context information into a PE blob that represents the compiled expression.  This method is called when the user evaluates from the Watch, Quick Watch, Immediate windows, hovers over values in the editor (DataTips), or sets a conditional breakpoint.
@@ -79,7 +78,7 @@ An inspection query can be created by calling `DkmCompiledClrInspectionQuery.Cre
 1. Access: The access type of the field/property (`public`, `private`, `protected`, etc. in C#). This value is used by the debugger to select the icon modifier in some cases.
 1. Storage Type: The storage type of the value ("None" or "Static" can be used in .NET). This value is used by the debugger to select the icon modifier in some cases.
 1. Type Modifier Flags: Any additional type modifiers for the value ("None" or "Constant" for example). This value is used by the debugger to select the icon to show for the value in the inspection windows.
-1. DkmClrCustomTypeInfo: This is an optional parameter that can be used to pass additional information about the value type to the formatter. *This is used in C# to support dynamic types. 'dynamic' is not a .NET type and the actual metadata type is System.Object. The C# Expression Compiler passes information to its Result Provider about which types are dynamic using `DkmCustomDataContainer`.*
+1. DkmClrCustomTypeInfo: This is an optional parameter that can be used to pass additional type information to the formatter. *This is used in C# to support dynamic types. 'dynamic' is not a .NET type and the actual metadata type is System.Object. The C# Expression Compiler passes information to its Result Provider about which types are dynamic using `DkmClrCustomTypeInfo`.*
 
 #### CompileAssignment
 This method is similar to CompileExpression, but it is used when the user edits a value from one of the variable inspection windows.  Using the same example C# code above, assume the user edits the value of "local1" in the Locals window and enters the text "99".  Eventually the Dispatcher will call `IDkmClrExpressionCompiler.CompileAssignment`.  The input is the expression "99", the current instruction address, a DkmEvaluationResult (this is the result of the evaluation to get the value of "local1").  The output is an error message or compiled inspection query - same as CompileExpression.

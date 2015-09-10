@@ -15,16 +15,9 @@ The sample compiler and EE are in the "Iris" directory at the root of the repo. 
 ## Building the Sample
 
 1. First clone the repository (or a fork of the repo) to your local machine.
-1. Open Visual Studio and add the package source to get System.Reflection.Metadata
- 1. Go to Tools -> NuGet Package Manager -> Package Manager Settings.
- 1. On the left side, select "Package Sources"
- 1. Add a new Package Source with these settings:
-
-    **Name:** "myget.org CoreFx"
-
-    **Source:** "https://www.myget.org/F/dotnet-corefx"
- 1. Save your settings.  You should now be able to build Iris.sln.
 1. Open and build Iris.sln in Visual Studio
+
+*This project pulls in some NuGet packages so Visual Studio will need to be able to download packages during build.  If downloading packages fails, make sure 'Allow NuGet to download missing packages during build.' from Tools -> Options -> NuGet Package Manager, is checked.*
 
 ## Running the Sample
 

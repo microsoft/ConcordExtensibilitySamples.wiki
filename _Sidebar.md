@@ -14,7 +14,7 @@
 * [AddRef/Release-Semantics](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics)
 * [Expression Evaluators (EEs)](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Expression-Evaluators-Overview)
  * [.NET language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators)
- * [Native language or interpreter EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-or-Interpreter-Expression-Evaluators)
+ * [Native language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-Expression-Evaluators)
 
 **Samples:**
 * [Hello World](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample)

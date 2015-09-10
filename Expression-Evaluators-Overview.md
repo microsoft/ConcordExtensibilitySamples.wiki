@@ -1,4 +1,4 @@
-Expression Evaluators (EEs) are components which are typically implemented by compiler or interpreter vendors. They allow users to debug in the same language as the code was written. They do this by flavoring various debugger windows, such as the Watch, Call stack, and Function breakpoints to the language of the code.
+Expression Evaluators (EEs) are components which are typically implemented by compiler vendors. They allow users to debug in the same language as the code was written. They do this by flavoring various debugger windows, such as the Watch, Call stack, and Function breakpoints to the language of the code.
 
 ## Tasks performed by an Expression Evaluator
 An EE is responsible for performing the following tasks, which are broken down by the user scenarios in which these tasks get invoked. Interface method names are provided in parenthesis, and discussed in other sections of the wiki.
@@ -12,7 +12,7 @@ Given the instruction address for a piece of code, obtain the formatted name for
 #### Locals Window
 Given a stack frame, obtain the list of local variables and their values for display in the Locals window (`IDkmLanguageExpressionEvaluator.GetFrameLocals` for languages that compile to native code or `IDkmClrExpressionCompiler.GetClrLocalVariableQuery` for .NET languages).
 
-#### All EE windows (Watch, Quick Watch, Locals, Immediate, and datatips)
+#### All EE windows (Watch, Quick Watch, Locals, Immediate, and DataTips)
 * Given a string of text that contains an expression to evaluate, evaluate the expression and obtain display strings for the value and type of the expression (`IDkmLanguageExpressionEvaluator.EvaluateExpression` for languages that compile to native code or `IDkmClrExpressionCompiler.CompileExpression` for .NET languages).
 * For .NET languages, format the raw result into a value string (`IDkmClrFormatter.GetValueString`) and a type name string (`IDkmClrFormatter.GetTypeName`).
 * Given a value, obtain a list of optional flags and attributes, such as whether the value is editable, represents a class, etc.  Such attributes are used in the UI to display various special icons associated with the attributes.

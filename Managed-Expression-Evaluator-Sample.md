@@ -64,17 +64,6 @@ IrisExtension contains several Concord components as well as some shared code an
 
 | File | Purpose |
 | ---- | ------- |
-| ExpressionCompiler/AssignmentTranslator.cs | This file contains a subclass of the "Translator" class responsible for compiling R-Values of expressions being assigned to values as well as generating the code for doing the assignment itself.  It is the core of the implementation for [`IDkmClrExpressionCompiler.CompileAssignment`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#compileassignment) |
-| ExpressionCompiler/ContextFactory.cs | This is a factory for generating instances of the DebugCompilerContext class. |
-| ExpressionCompiler/DebugCompilerContext.cs | This is a subclass of the "CompilerContext" class.  This class contains the context information needed by the compiler and is specific to debugging. |
-| ExpressionCompiler/ExpressionCompiler.vsdconfigxml | This is the configuration file containing registration information for the Expression Compiler.  See the section on [component registration](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-discovery-and-configuration) files for more information. |
-| ExpressionCompiler/ExpressionTranslator.cs | This file contains a subclass of the "Translator" class for compiling expressions.  It is the core of the implementation for [`IDkmClrExpressionCompiler.CompileExpression`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#compileexpression) |
-| ExpressionCompiler/IrisExpressionCompiler.cs | This file is the entry point for the Expression Compiler.  It integrates with Concord by implementing `IDkmClrExpressionCompiler`. |
-| ExpressionCompiler/LocalVariablesTranslator.cs | This file contains a subclass of the "Translator" class for generating the local variables query.  It doesn't do any parsing.  Instead it looks through the symbol table and generates methods and local variable entries for all of the symbols that should be shown in the Locals window.  It is the core of the implementation for [`IDkmClrExpressionCompiler.GetClrLocalVariableQuery`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#getclrlocalvariablequery) |
-| Formatter/Formatter.vsdconfigxml | This is the configuration file containing registration information for the Formatter. |
-| Formatter/IrisFormatter.cs | This file is the entry point for the Formatter.  It integrates with Concord by implementing [`IDkmClrFormatter`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#idkmclrformatter). |
-| FrameDecoder/FrameDecoder.vsdconfigxml | This is the configuration file containing registration information for the FrameDecoder. |
-| FrameDecoder/IrisFrameDecoder.cs | This file is the entry point for the FrameDecoder.  It integrates with Concord by implementing [`IDkmLanguageFrameDecoder`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#idkmlanguageframedecoder). |
 | AddressComparer.cs | This is an `IEqualityComparer` that allows us to use DkmClrInstructionAddress as a dictionary in some of the other classes. |
 | InspectionScope.cs | Represents a "Scope" of a code location.  It's job is translation from the debug engine and CLR's understanding of the current scope into scope information that's understood by the Iris compiler. |
 | InspectionSession.cs | This class is used to managed the lifetime of instances of other IrisExtension classes. |
@@ -83,3 +72,29 @@ IrisExtension contains several Concord components as well as some shared code an
 | packages.config | This is the NuGet package configuration for the project and allows us to use System.Reflection.Metadata |
 | source.extension.vsixmanifest | This is the vsix manifest file.  The interesting part of this file is the Assets section.  The asset to take note of is the "DebuggerEngineExtension".  This is how Concord discovers IrisExtension and loads its components when debugging in the Iris language. |
 | Utility.cs | Contains utility functions needed by other classes in IrisExtension |
+
+**ExpressionCompiler Subdirectory:**
+
+| File | Purpose |
+| ---- | ------- |
+| AssignmentTranslator.cs | This file contains a subclass of the "Translator" class responsible for compiling R-Values of expressions being assigned to values as well as generating the code for doing the assignment itself.  It is the core of the implementation for [`IDkmClrExpressionCompiler.CompileAssignment`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#compileassignment) |
+| ContextFactory.cs | This is a factory for generating instances of the DebugCompilerContext class. |
+| DebugCompilerContext.cs | This is a subclass of the "CompilerContext" class.  This class contains the context information needed by the compiler and is specific to debugging. |
+| ExpressionCompiler.vsdconfigxml | This is the configuration file containing registration information for the Expression Compiler.  See the section on [component registration](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-discovery-and-configuration) files for more information. |
+| ExpressionTranslator.cs | This file contains a subclass of the "Translator" class for compiling expressions.  It is the core of the implementation for [`IDkmClrExpressionCompiler.CompileExpression`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#compileexpression) |
+| IrisExpressionCompiler.cs | This file is the entry point for the Expression Compiler.  It integrates with Concord by implementing `IDkmClrExpressionCompiler`. |
+| LocalVariablesTranslator.cs | This file contains a subclass of the "Translator" class for generating the local variables query.  It doesn't do any parsing.  Instead it looks through the symbol table and generates methods and local variable entries for all of the symbols that should be shown in the Locals window.  It is the core of the implementation for [`IDkmClrExpressionCompiler.GetClrLocalVariableQuery`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#getclrlocalvariablequery) |
+
+**Formatter Subdirectory:**
+
+| File | Purpose |
+| ---- | ------- |
+Formatter.vsdconfigxml | This is the configuration file containing registration information for the Formatter. |
+| IrisFormatter.cs | This file is the entry point for the Formatter.  It integrates with Concord by implementing [`IDkmClrFormatter`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#idkmclrformatter). |
+
+**FrameDecoder Subdirectory:**
+
+| File | Purpose |
+| ---- | ------- |
+FrameDecoder.vsdconfigxml | This is the configuration file containing registration information for the FrameDecoder. |
+| IrisFrameDecoder.cs | This file is the entry point for the FrameDecoder.  It integrates with Concord by implementing [`IDkmLanguageFrameDecoder`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#idkmlanguageframedecoder). |

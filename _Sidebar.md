@@ -1,5 +1,7 @@
 [Home](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki)
 
+[Contributing Code](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Contributing-Code)
+
 **Concord Documentation:**
 * [Overview](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Overview)
 * [Concord Architecture](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture)

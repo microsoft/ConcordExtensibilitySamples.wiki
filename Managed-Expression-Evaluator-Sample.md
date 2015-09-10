@@ -8,7 +8,7 @@ The sample compiler and EE are in the "Iris" directory at the root of the repo. 
 | FrontEndTest | Contains unit tests focused on the front end parts of the Iris compiler.  These tests can be run from within Visual Studio using "Test Explorer" or outside of Visual Studio by using MSTest. |
 | ic | This project is a command line driver for the Iris compiler. |
 | IrisCompiler | This project builds a .dll containing the code for the compiler itself.  This .dll is referenced by the command line driver as well as the EE component |
-| IrisExtension | This is a vsix (Visual Studio Extension) project containing all of the EE components as well as some registration information for the Iris language and EE.  We'll go into more detail of IrisExtension below... |
+| IrisExtension | This is a vsix (Visual Studio Extension) project containing all of the EE components as well as some registration information for the Iris language and EE.  [We'll go into more detail of IrisExtension below...](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Managed-Expression-Evaluator-Sample#implementation-of-irisextension) |
 | IrisRuntime | This is the runtime .dll referenced by Iris programs.  It currently only contains two methods.  One method is used by the compiler to initialize string arrays.  The other is the implementation of `rand`. |
 | Programs | This folder contains sample programs written in the Iris language as well as a .cmd file for building them |
 
@@ -58,3 +58,28 @@ Following these steps should have created TicTacToe.exe and TicTacToe.pdb.  We c
 1. It's also possible to modify values in the Watch and Locals windows when it's allowed by the compiler.
 
 ## Implementation of IrisExtension
+IrisExtension references both the [Iris Compiler](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Iris-Compiler) .dll as well as the Concord API assemblies (Microsoft.VisualStudio.Debugger.Engine.dll and Microsoft.VisualStudio.Debugger.Metadata.dll).
+
+IrisExtension contains several Concord components as well as some shared code and registration information.  Below is a list of the files in IrisExtension and their purpose.  Good files to start with are ExpressionCompiler/IrisExpressionCompiler.cs, Formatter/IrisFormatter.cs, and FrameDecoder/IrisFrameDecoder.cs.
+
+| File | Purpose |
+| ---- | ------- |
+| ExpressionCompiler/AssignmentTranslator.cs | This file contains a subclass of the "Translator" class responsible for compiling R-Values of expressions being assigned to values as well as generating the code for doing the assignment itself.  It is the core of the implementation for [`IDkmClrExpressionCompiler.CompileAssignment`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#compileassignment) |
+| ExpressionCompiler/ContextFactory.cs | This is a factory for generating instances of the DebugCompilerContext class. |
+| ExpressionCompiler/DebugCompilerContext.cs | This is a subclass of the "CompilerContext" class.  This class contains the context information needed by the compiler and is specific to debugging. |
+| ExpressionCompiler/ExpressionCompiler.vsdconfigxml | This is the configuration file containing registration information for the Expression Compiler.  See the section on [component registration](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-discovery-and-configuration) files for more information. |
+| ExpressionCompiler/ExpressionTranslator.cs | This file contains a subclass of the "Translator" class for compiling expressions.  It is the core of the implementation for [`IDkmClrExpressionCompiler.CompileExpression`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#compileexpression) |
+| ExpressionCompiler/IrisExpressionCompiler.cs | This file is the entry point for the Expression Compiler.  It integrates with Concord by implementing `IDkmClrExpressionCompiler`. |
+| ExpressionCompiler/LocalVariablesTranslator.cs | This file contains a subclass of the "Translator" class for generating the local variables query.  It doesn't do any parsing.  Instead it looks through the symbol table and generates methods and local variable entries for all of the symbols that should be shown in the Locals window.  It is the core of the implementation for [`IDkmClrExpressionCompiler.GetClrLocalVariableQuery`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#getclrlocalvariablequery) |
+| Formatter/Formatter.vsdconfigxml | This is the configuration file containing registration information for the Formatter. |
+| Formatter/IrisFormatter.cs | This file is the entry point for the Formatter.  It integrates with Concord by implementing [`IDkmClrFormatter`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#idkmclrformatter). |
+| FrameDecoder/FrameDecoder.vsdconfigxml | This is the configuration file containing registration information for the FrameDecoder. |
+| FrameDecoder/IrisFrameDecoder.cs | This file is the entry point for the FrameDecoder.  It integrates with Concord by implementing [`IDkmLanguageFrameDecoder`](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators#idkmlanguageframedecoder). |
+| AddressComparer.cs | This is an `IEqualityComparer` that allows us to use DkmClrInstructionAddress as a dictionary in some of the other classes. |
+| InspectionScope.cs | Represents a "Scope" of a code location.  It's job is translation from the debug engine and CLR's understanding of the current scope into scope information that's understood by the Iris compiler. |
+| InspectionSession.cs | This class is used to managed the lifetime of instances of other IrisExtension classes. |
+| Iris.pkgdef | This is a .pkgdef file containing the registration for the Iris language.  It consists of "compiler ID" and "vendor" GUIDs that match the GUIDS emitted in the symbol (.pdb) files generated by the compiler. |
+| LocalVariable.cs | This is a paring of a Variable and the slot number containing the value.  It's used as part of the scope information. |
+| packages.config | This is the NuGet package configuration for the project and allows us to use System.Reflection.Metadata |
+| source.extension.vsixmanifest | This is the vsix manifest file.  The interesting part of this file is the Assets section.  The asset to take note of is the "DebuggerEngineExtension".  This is how Concord discovers IrisExtension and loads its components when debugging in the Iris language. |
+| Utility.cs | Contains utility functions needed by other classes in IrisExtension |

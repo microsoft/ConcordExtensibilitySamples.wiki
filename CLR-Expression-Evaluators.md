@@ -123,21 +123,25 @@ In this case, the Expression Compiler will generate a PE file similar to:
    {
       .locals init ([0]int32 local1, [1]string local2)
       ldarg.0
+      ret
    }
    .method public hidebysig static int32 M2(int32 arg1, int32 arg2) cil managed
    {
       .locals init ([0]int32 local1, [1]string local2)
       ldarg.1
+      ret
    }
    .method public hidebysig static int32 M3(int32 arg1, int32 arg2) cil managed
    {
       .locals init ([0]int32 local1, [1]string local2)
       ldloc.0
+      ret
    }
    .method public hidebysig static string M4(int32 arg1, int32 arg2) cil managed
    {
       .locals init ([0]int32 local1, [1]string local2)
       ldloc.1
+      ret
    }
 }
 ```

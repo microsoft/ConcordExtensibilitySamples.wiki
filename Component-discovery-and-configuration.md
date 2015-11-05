@@ -25,6 +25,8 @@ To make this work, every interface in vsdconfig must declare a filter that indic
 
 If you look at the definition of any interface in vsdebugeng.h, it will indicate what types of filters are supported. All filtering is done based on properties of the first parameter to a Dkm interface.
 
+
+### Method Chaining
 For situations where its not possible to select an implementation entirely through the 'Filter' elements in the vsdconfigxml, its also possible for an implementation to 'chain' to the next implementation. To do this, you want to do something like this:
 
     class Example: IDkmExample

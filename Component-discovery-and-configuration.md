@@ -6,7 +6,41 @@ Configuration files contain the following information:
 * It contains a GUID to identify the component. Use a GUID generation tool (ex: Tools->Create GUID in Visual Studio) to create a new value.
 * It contains the information needed to load the implementation class(es) in the component. If the class is implemented in native code, this is the name of the dll, and the CLSID value. If the class is implemented in managed code, this is the assembly and class name.
 * It contains the [component level](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels) that the component will load at.
-* It contain the set of interfaces that each class implements, along with filters to indicate the scenarios where the class loads.
+* It contain the set of interfaces that each class implements, along with [filters](#interface-filters) to indicate the scenarios where the class loads.
 
 
 The [Hello World Sample](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample) gives an example of a configuration file, which is a good place to start in better understanding things. The vsdconfigxml format also has an annotated schema file (vsdconfig.xsd) which provides additional documentation (as well as validation when editing the file).
+
+### Interface filters
+Much of the power of comes from the fact that we can use the same interfaces, but with different implementations depending on the properties for what is being debugged. So for example, we have many different implementations of the API needed to read memory (IDkmMemoryOperation). Any concord component can call this API to read memory without needing to know what component will ultimately implement this interface, and any partner can come along with a new scenario targeting a new type of process that therefore needs a new implementation of reading memory.
+
+To make this work, every interface in vsdconfig must declare a filter that indicates when it should be called. For example, here is how the built in Win32 BDM declares that it supports IDkmMemoryOperation:
+
+  <InterfaceGroup>
+    <Filter>
+      <BaseDebugMonitorId RequiredValue="DkmBaseDebugMonitorId.WindowsProcess"/>
+    </Filter>
+
+    <Interface Name="IDkmMemoryOperation"/>
+
+If you look at the definition of any interface in vsdebugeng.h, it will indicate what types of filters are supported. All filtering is done based on properties of the first parameter to a Dkm interface.
+
+For situations where its not possible to select an implementation entirely through the 'Filter' code, its also possible for an implementation to 'chain' to the next implementation. To do this, you want to do something like this:
+
+    class Example: IDkmExample
+    {
+        string IExample.ExampleMethod(DkmExample exampleObject, int argument)
+        {
+            if (argument == 0)
+            {
+                // We handle this case
+                return "zero";
+            }
+            else
+            {
+                // chain to the default implementation for everything else
+                return exampleObject.ExampleMethod(argument);
+            }
+        }
+    }
+

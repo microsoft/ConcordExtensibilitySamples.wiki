@@ -16,12 +16,12 @@ Much of the power of comes from the fact that we can use the same interfaces, bu
 
 To make this work, every interface in vsdconfig must declare a filter that indicates when it should be called. For example, here is how the built in Win32 BDM declares that it supports IDkmMemoryOperation:
 
-  <InterfaceGroup>
-    <Filter>
-      <BaseDebugMonitorId RequiredValue="DkmBaseDebugMonitorId.WindowsProcess"/>
-    </Filter>
-
-    <Interface Name="IDkmMemoryOperation"/>
+    <InterfaceGroup>
+      <Filter>
+        <BaseDebugMonitorId RequiredValue="DkmBaseDebugMonitorId.WindowsProcess"/>
+      </Filter>
+    
+      <Interface Name="IDkmMemoryOperation"/>
 
 If you look at the definition of any interface in vsdebugeng.h, it will indicate what types of filters are supported. All filtering is done based on properties of the first parameter to a Dkm interface.
 

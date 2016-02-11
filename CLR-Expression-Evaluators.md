@@ -148,6 +148,9 @@ In this case, the Expression Compiler will generate a PE file similar to:
 
 The parameters to `DkmCompiledClrLocalsQuery.Create` are similar to the parameters for `DkmCompiledClrInspectionQuery.Create`.  The difference is that instead of a method name parameter, there is a read only collection of `DkmClrLocalVariableInfo`.  `DkmClrLocalVariableInfo` is a pairing of a variable name along with the query method to get the value of the variable.  It also contains custom type information, full name, and result category.  These values should be the same as what `CompileExpression` would set if evaluating the variable directly.
 
+#### Intrinsics
+Debugger intrinsics are used to support expressions such as `$exception` as well as the Make Object ID feature and pseudo-variables.  This is another big topic and more information is available [here](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluator-Intrinsics).
+
 ### IDkmClrFormatter
 Implementing this interface allows components to customize the way values are displayed in the variable inspection windows.
 C#'s implementation does the following:

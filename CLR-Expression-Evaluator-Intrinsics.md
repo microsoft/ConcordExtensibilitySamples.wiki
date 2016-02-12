@@ -6,7 +6,7 @@ Debugger intrinsics are special functions that can be called by an Expression Co
 3. `$ReturnValue`, `$ReturnValue1`, etc.
 4. Pseudo-variables - these are variables that are declared in the Immediate window.  When debugging C# you can declare a variable from the Immediate window by evaluating an expression such as `int i = 0;`.
 5. Object IDs - these are values generated using the "Make Object ID" feature.  Object IDs are a way to track objects in the managed heap.  Managed objects can't be tracked by address because garbage collection can move them around in memory.
-6.  Debug Managed Memory - To support DataTips in the Debug Managed Memory feature, the Expression Evaluator must have the ability to evaluate a an address value as a managed reference.
+6.  Debug Managed Memory - To support DataTips in the Debug Managed Memory feature, the Expression Evaluator must have the ability to evaluate an address value as a managed reference.
 
 ## Getting the list of current valid Aliases
 The debugger provides a method, `DkmClrRuntimeInstance.GetAliases`, to get the list of valid aliases.  An alias is made up of a name, full name, alias kind, and type.  The name and full name values are used to populate the `DkmClrLocalVariableInfo`.  The kind is one of (Exception, ObjectId, ReturnValue, StowedException, or Variable).  The type is an assembly qualified name indicating the type of the variable.  There is also a CustomTypeInfoPayload and CustomTypeInfoPayloadTypeId that can be used to communicate custom compiler-specific type information that can't be represented in CLR metadata.

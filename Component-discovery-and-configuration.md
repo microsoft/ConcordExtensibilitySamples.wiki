@@ -27,8 +27,8 @@ If you look at the definition of any interface in vsdebugeng.h, it will indicate
 
 
 ### Method Chaining
-For situations where its not possible to select an implementation entirely through the 'Filter' elements in the vsdconfigxml, its also possible for an implementation to 'chain' to the next implementation. To do this, you want to do something like this:
-
+For situations where its not possible to select an implementation entirely through the 'Filter' elements in the vsdconfigxml, its also possible for an implementation to 'chain' to the next implementation. Here's an example:
+```C#
     class Example: IDkmExample
     {
         string IExample.ExampleMethod(DkmExample exampleObject, int argument)
@@ -45,4 +45,5 @@ For situations where its not possible to select an implementation entirely throu
             }
         }
     }
-
+```
+In the above example, the component handles the case where argument is 0.  Otherwise, we want the Dispatcher to find/call the next implementer of the interface.  To do this, we call the analogous method on the first parameter.  It works this way because the Dispatcher calls into components through an interface and it implements all methods on Dkm objects.  In the example, the first parameter and dispatcher method is on `DkmExample`.  The remaining arguments are then passed into the call.  In this case, the only remaining argument is `argument`.

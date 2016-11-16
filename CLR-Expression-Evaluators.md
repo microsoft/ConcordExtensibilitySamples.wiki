@@ -63,7 +63,7 @@ The inspection query contains a PE file with code like the following in it:
 }
 ```
 
-**_Note that the arguments and locals of the query method match the arguments and locals of the method "Func" we are evaluating in.  The code above loads the value of local slot 0 "local1", adds 10 to it and returns it._**
+**_Note that the arguments of the query method match the arguments of the method "Func" we are evaluating in.  In addition, the query method contains all of the locals of Func as well.  The query method may contain additional temporary locals if needed.  The code above loads the value of local slot 0 "local1", adds 10 to it and returns it._**
 
 
 An inspection query can be created by calling `DkmCompiledClrInspectionQuery.Create`.  It takes the following parameters:

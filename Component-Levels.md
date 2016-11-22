@@ -1,7 +1,8 @@
-In Concord, each component has a numeric value associated with it called a component level. This level tells the Dispatcher two things:
+In Concord, each component has a numeric value associated with it called the component level. This level tells the Dispatcher a few things:
 
-1. When remote debugging, will this component load on the target computer, or the Visual Studio computer?  Components above 100,000 are IDE components.
-1. When sending events or other broadcast notifications, the component level controls the order various components are notified. For events, 
+1. When remote debugging, will this component load on the target computer or the Visual Studio computer?  Components above 100,000 are IDE components and only load in the Visual Studio process.
+1. The order components will be called in when making broadcast requests or sending events.  Request calls are made on higher component levels before lower component levels (requests are top down).  Event calls are made on lower level components before higher level components (events are bottom up).
+1. The priority of a component when a non-broadcast request call is made.  If there are multiple matching implementations for a method call, the Dispatcher will route the call to the highest level component.  If the component calls the same method again, the Dispatcher will route the call to the next highest component.  *Note:  Some calls are "callbacks" and like events, these are routed from the bottom up.*
 
 
 There are two general rules to follow when selecting a component level:

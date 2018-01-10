@@ -11,11 +11,13 @@
 * [Concord Threading Model](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Threading-Model)
 * [Data Container API](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Data-Container-API)
 * [Creating and Closing Objects](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Creating-and-Closing-Objects)
-* [AddRef/Release-Semantics](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics)
 * [Expression Evaluators (EEs)](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Expression-Evaluators-Overview)
  * [.NET language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators)
  * [Native language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-Expression-Evaluators)
  * [Getting troubleshooting logs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Getting-troubleshooting-logs)
+ * Implementing components in native code:
+     * [Quick intro to COM](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Quick-Intro-to-COM-for-Concord-development)
+     * [AddRef/Release-Semantics](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics)
 
 **Samples:**
 * [Hello World](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample)

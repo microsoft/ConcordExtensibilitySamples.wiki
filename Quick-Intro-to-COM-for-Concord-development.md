@@ -48,14 +48,14 @@ Any value >= 0 (signed bit cleared) mean that the operation was successful. `S_O
 
 Any value < 0 (signed bit set) means the operation failed.
 
-The middle 13-bits (`((hr) >> 16) & 0x1fff`) of the HRESULT indicate the 'facility' of the HRESULT. This means the "family" of error code. See below for some of the common facility codes. The bottom 16-bits indicates the specific code within this facility.
+The middle 13-bits (`((hr) >> 16) & 0x1fff`) of the HRESULT indicate the 'facility' of the HRESULT. The 'facility' basically means the "family" of error code. See below for some of the common facility codes. The bottom 16-bits indicates the specific code within this facility.
 
-* 7: FACILITY_WIN32 -- a Windows error code. So for example, a file not found error would be `0x80070002`. The `0x8` part means this is an error, the `0x007` part means this is a Windows error code, and the `0x0002` part means ERROR_FILE_NOT_FOUND. These can be found in winerror.h.
+* 7: FACILITY_WIN32 -- a Windows error code. So for example, a file not found error would be `0x80070002`. The `0x8` part means this is an error, the `0x007` part means this is a Windows error code, and the `0x0002` part means ERROR_FILE_NOT_FOUND. These error codes can be found in winerror.h.
 * 4: FACILITY_ITF -- indicates an interface-specific error. This is used by, among many other things, the IDebug* interfaces for their custom HRESULTs. For debugger interfaces, these can be found in msdbg.h.
 * 0x1233 and 0xede -- indicates a Concord HRESULT. These can be found in vsdbgeng.h.
-* 0 -- a few of the most common HRESULTs (example: E_FAIL) have a facility code of zero.
+* 0 -- a few of the most common HRESULTs (example: E_FAIL) have a facility code of zero. These can also be found in winerror.h
 
-**5: CComPtr** - Rather than manually calling AddRef/Release, it is highly encouraged to use a smart pointer class to do this automatically. Perhaps the most common example is `CComPtr` from the ATL. You can find an example usage in the `IsBanana` function above. The CComPtr will automatically take ownership of the results of QueryInterface, and it will call `Release` if an IBanana interface pointer is returned. For more information about reference counting, see the [AddRef Release Semantics page](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics).
+**5: CComPtr** - Rather than manually calling AddRef/Release, it is highly encouraged to use a smart pointer class to do this automatically. Perhaps the most common example is `CComPtr` from the ATL. You can find an example usage in the `IsBanana` function above. The CComPtr will automatically take ownership of the results of QueryInterface, and it will call `Release` if an IBanana interface pointer is returned from the CComPtr's destructor. For more information about reference counting, see the [AddRef Release Semantics page](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics).
 
 ### Additional resources
 For more information on COM, here are some resources:

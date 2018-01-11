@@ -55,7 +55,7 @@ The middle 13-bits (`((hr) >> 16) & 0x1fff`) of the HRESULT indicate the 'facili
 * 0x1233 and 0xede -- indicates a Concord HRESULT. These can be found in vsdbgeng.h.
 * 0 -- a few of the most common HRESULTs (example: E_FAIL) have a facility code of zero. These can also be found in winerror.h
 
-**5: CComPtr** - Rather than manually calling AddRef/Release, it is highly encouraged to use a smart pointer class to do this automatically. Perhaps the most common example is `CComPtr` from the ATL. You can find an example usage in the `IsBanana` function above. The CComPtr will automatically take ownership of the results of QueryInterface, and it will call `Release` if an IBanana interface pointer is returned from the CComPtr's destructor. For more information about reference counting, see the [AddRef Release Semantics page](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics).
+**5: CComPtr** - Rather than manually calling AddRef/Release, it is highly encouraged to use a smart pointer class to do this automatically. Perhaps the most common example is `CComPtr` from the ATL. You can find an example usage in the `IsBanana` function above. The CComPtr will automatically take ownership of the results of QueryInterface, and in the CComPtr's destructor it will call `Release`. For more information about reference counting, see the [AddRef Release Semantics page](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics).
 
 ### Additional resources
 For more information on COM, here are some resources:

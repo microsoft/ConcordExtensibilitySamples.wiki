@@ -4,8 +4,7 @@ To enable logging, make sure that 'Visual Studio extension development' tooling 
 
 ```
 cd /d "%VSINSTALLDIR%\VSSDK\VisualStudioIntegration\Tools\Bin"
-.\SetEngineLogMode.cmd method %VSINSTALLDIR%
-(The path to VS is not required if VS is installed to the default location)
+.\SetEngineLogMode.cmd method "%VSINSTALLDIR%"
 ```
 
 To view logging you can either have a native or mixed mode debugger present and look in the Output Window, or run without a debugger and look at the %TMP%\vsdebugeng.dll.log file.

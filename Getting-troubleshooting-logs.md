@@ -1,12 +1,10 @@
 When you are trying to understand if you are missing an interface, or why you code isn't being called, it can be very helpful to enable logging from the dispatcher. This will print out information about what Concord interfaces were invoked, and why that implementation was chosen.
 
-To enable logging, make sure that 'Visual Studio extension development' tooling is installed in Visual Studio, and then open a command prompt and run the following:
+To enable logging, make sure that 'Visual Studio extension development' tooling is installed in Visual Studio, and then open a developer command prompt and run the following:
 
 ```
-cd /d "C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\VSSDK\VisualStudioIntegration\Tools\Bin"
-(Or wherever VS is installed to)
- 
-.\SetEngineLogMode.cmd method [<path-to-vs>]
+cd /d "%VSINSTALLDIR%\VSSDK\VisualStudioIntegration\Tools\Bin"
+.\SetEngineLogMode.cmd method %VSINSTALLDIR%
 (The path to VS is not required if VS is installed to the default location)
 ```
 

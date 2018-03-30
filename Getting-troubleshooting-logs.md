@@ -9,7 +9,7 @@ cd /d "%VSINSTALLDIR%\VSSDK\VisualStudioIntegration\Tools\Bin"
 
 To view logging you can either have a native or mixed mode debugger present and look in the Output Window, or run without a debugger and look at the %TMP%\vsdebugeng.dll.log file.
 
-To re-disable logging, use `SetEngineLogMode.cmd default`.
+To re-disable logging, use `SetEngineLogMode.cmd default "%VSINSTALLDIR%"`.
 
 Logging output looks like the following:
 ```

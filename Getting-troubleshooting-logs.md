@@ -1,15 +1,33 @@
 When you are trying to understand if you are missing an interface, or why you code isn't being called, it can be very helpful to enable logging from the dispatcher. This will print out information about what Concord interfaces were invoked, and why that implementation was chosen.
 
-To enable logging, make sure that 'Visual Studio extension development' tooling is installed in Visual Studio, and then open a developer command prompt and run the following:
+## Enabling logging in the Experimental Visual Studio instance
+
+By default, if you launch a Visual Studio extensible project, it will fire up a new "Experimental" instance of Visual Studio. This is handy because it means that you can change Visual Studio's behavior without potentially breaking the instance of VS that you are using to develop your extension.
+
+Unfortunately, unless you are using Visual Studio 2017 version 15.8 or newer, the SetEngineLogMode.cmd script will not work with the experimental instance. Here is how you can enable logging by hand:
+
+1. Start the experimental instance of VS by F5'ing (Start Debugging) or Ctrl-F5'ing your project. **Note:** This must be done before updating the registry (step #4) or your changes might get removed as the Experimental instance's registry settings are usually reset when it is started.
+2. **Note:** Do NOT start debugging yet in the experimental instance. You need to update the registry before you start debugging the first time.
+2. Go to the Windows Start Menu, and open a Developer Command Prompt
+3. In the developer command prompt run: `"%DevEnvDir%vsregedit.exe" set "%VSINSTALLDIR:~0,-1%" Exp HKLM Debugger EngineDiagEnableState DWORD 2`
+4. Now you are free to start using the debugger in the experimental instance.
+5. If at any point you want to check if method logging is still enabled, run: `"%DevEnvDir%vsregedit.exe" read "%VSINSTALLDIR:~0,-1%" Exp HKLM Debugger EngineDiagEnableState DWORD`
+
+
+## Enabling logging in a NON-Experimental instance
+
+The Visual Studio SDK ships with a script to enable/disable/dump logging state. To use it, go to the Windows Start Menu, and open a Developer Command Prompt. Then run the following:
 
 ```
 cd /d "%VSINSTALLDIR%\VSSDK\VisualStudioIntegration\Tools\Bin"
 .\SetEngineLogMode.cmd method "%VSINSTALLDIR%"
 ```
 
-To view logging you can either have a native or mixed mode debugger present and look in the Output Window, or run without a debugger and look at the %TMP%\vsdebugeng.dll.log file.
+To restore logging to the default (disabled) state, use `SetEngineLogMode.cmd default "%VSINSTALLDIR%"`.
 
-To re-disable logging, use `SetEngineLogMode.cmd default "%VSINSTALLDIR%"`.
+## Viewing logs
+
+To view logs you can either have a native or mixed mode debugger attached to VS/msvsmon process that you are interested in and look in the Output Window, or run without a debugger and look at the %TMP%\vsdebugeng.dll.log file.
 
 Logging output looks like the following:
 ```

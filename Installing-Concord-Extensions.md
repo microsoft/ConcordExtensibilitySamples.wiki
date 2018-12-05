@@ -8,7 +8,7 @@ Visual Studio extensions normally have a manifest file that describes the extens
 
 ```xml
   <Assets>
-    <Asset Type="DebuggerEngineExtension" Path="HelloWorld.vsdconfig"/>
+    <Asset Type="DebuggerEngineExtension" Path="<filename-goes-here>.vsdconfig"/>
   </Assets>
 ```
 

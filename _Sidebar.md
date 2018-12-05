@@ -5,6 +5,7 @@
 **Concord Documentation:**
 * [Overview](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Overview)
 * [Concord Architecture](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture)
+* [Getting troubleshooting logs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Getting-troubleshooting-logs)
 * [Component Discovery and Configuration](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-discovery-and-configuration)
 * [Component Levels](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels)
 * [Navigating the Concord API](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Navigating-the-Concord-API)
@@ -14,7 +15,7 @@
 * [Expression Evaluators (EEs)](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Expression-Evaluators-Overview)
  * [.NET language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators)
  * [Native language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-Expression-Evaluators)
- * [Getting troubleshooting logs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Getting-troubleshooting-logs)
+ * [Installing Extensions](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Installing-Concord-Extensions)
  * Implementing components in native code:
      * [Quick intro to COM](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Quick-Intro-to-COM-for-Concord-development)
      * [AddRef/Release-Semantics](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics)

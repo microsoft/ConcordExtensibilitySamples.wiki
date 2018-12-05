@@ -13,9 +13,9 @@ If you own a component, and you want to have it start loading in a worker proces
 1: Set `WorkerProcessSupported="true"` in your .vsdconfigxml file. Example:
 
 ```xml
-    <Class Name="CMyNativeClass" ClassId="{504A0631-514F-4EB8-AFA5-C7F682F895F7}" WorkerProcessSupported="true">
-      <Implements>
-        <InterfaceGroup>
+<Class Name="CMyNativeClass" ClassId="{504A0631-514F-4EB8-AFA5-C7F682F895F7}" WorkerProcessSupported="true">
+  <Implements>
+    <InterfaceGroup>
 ```
 
 2: If necessary - split your class up

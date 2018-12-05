@@ -14,6 +14,8 @@ Visual Studio extensions normally have a manifest file that describes the extens
 
 This method is how the samples install themselves ([see here](https://github.com/Microsoft/ConcordExtensibilitySamples/blob/master/HelloWorld/Cs/vsix/source.extension.vsixmanifest)) and it is the recommended approach.
 
+##### Installing both an x86 and x64 implementation
+
 For extensions implemented in C++, this approach also allows provides the benefit that if you need both an x86 and an x64 component dll, you can do this by having your installer/.vsix drop the x86 implementation to '<Directory-of-.vsixmanifest>\x86' and drop the x64 implementation to '<Directory-of-.vsixmanifest>\x64'.
 
 #### 2: Install to debugger directory

@@ -19,6 +19,7 @@
  * Implementing components in native code:
      * [Quick intro to COM](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Quick-Intro-to-COM-for-Concord-development)
      * [AddRef/Release-Semantics](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics)
+ * [Worker Process Remoting](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Worker-Process-Remoting)
 
 **Samples:**
 * [Hello World](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample)

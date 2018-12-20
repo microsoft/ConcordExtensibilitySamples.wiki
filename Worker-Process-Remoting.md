@@ -20,7 +20,7 @@ If you own a component, and you want to have it start loading in a worker proces
 
 2: If necessary - split your class up
 
-Concord doesn't allow all IDE side interfaces to be implemented in worker processes. If step 1 resulted in errors from the VSDConfigTool about implementing interfaces which aren't supported in worker processes you will need to refactor your class into multiple classes - one class which is loaded into the worker process, and another class which will always load into the IDE. These classes can communicate with each other using custom messages (DkmCustomMessage).
+Concord doesn't allow all IDE side interfaces to be implemented in worker processes. If step 1 resulted in errors from the VSDConfigTool about implementing interfaces which aren't supported in worker processes you will need to refactor your class into multiple classes - one class which is loaded into the worker process, and another class which will always load into the IDE. These classes can communicate with each other (or other code running in VS) using custom messages (DkmCustomMessage).
 
 In addition to implementing IDE-only interfaces, there are also a few other cases where this refactoring may be necessary:
 * If your component consumes APIs that are only callable from the IDE process. An example of such an API is DkmMainVsThread.Invoke. APIs will generally fail with code `E_XAPI_METHOD_UNAVAIL_IN_WORKER_PROCESS`.

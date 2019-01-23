@@ -35,7 +35,7 @@ Following these steps should have created TicTacToe.exe and TicTacToe.pdb.  We c
 1. Set IrisExtension as the Startup Project
 1. Run Visual Studio with the Extension using F5 (or Ctrl-F5 if you don't want to debug).
 1. From the new Visual Studio you just started, select "Open Project or Solution".
-1. Navigate to and open the TicTacToe.exe you built above.
+1. Navigate to and open the TicTacToe.exe you built above (ConcordExtensibilitySamples\Iris\Programs\TicTacToe.exe).
 1. In the project properties, make sure the debugger is "Managed (v4.5 v4.0)"
 1. Push F10 (step)
 1. This should automatically open TicTacToe.iris and you'll be stopped at the "begin" of the main block.

@@ -33,12 +33,7 @@ Following these steps should have created TicTacToe.exe and TicTacToe.pdb.  We c
 
 1. Open Iris.sln in Visual Studio (if you don't already have it loaded)
 1. Set IrisExtension as the Startup Project
-1. Right click on IrisExtension and select "Properties"
-1. Select the "Debug" tab
-1. Select "Start External Program".
-1. For "External Program" enter "C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\IDE\devenv.exe" (or whatever the correct path is for your Visual Studio install
-1. For "Command Line Arguments" enter "/rootsuffix Exp"
-1. You can now run Visual Studio with the Extension using Ctrl-F5 (or F5 if you want to debug the debugger).
+1. Run Visual Studio with the Extension using F5 (or Ctrl-F5 if you don't want to debug).
 1. From the new Visual Studio you just started, select "Open Project or Solution".
 1. Navigate to and open the TicTacToe.exe you built above.
 1. In the project properties, make sure the debugger is "Managed (v4.5 v4.0)"

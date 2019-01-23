@@ -18,6 +18,8 @@ If you own a component, and you want to have it start loading in a worker proces
     <InterfaceGroup>
 ```
 
+Note that this requires building with the Visual Studio 2019 (VS 16) version of vsdconfigtool.exe. The resulting .vsdconfig file can still be loaded in older version of Visual Studio. See the [Obtaining the Concord API headers, libraries, etc](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Obtaining-the-Concord-API-headers,-libraries,-etc) wiki page for more information.
+
 2: If necessary - split your class up
 
 Concord doesn't allow all IDE side interfaces to be implemented in worker processes. If step 1 resulted in errors from the VSDConfigTool about implementing interfaces which aren't supported in worker processes you will need to refactor your class into multiple classes - one class which is loaded into the worker process, and another class which will always load into the IDE. These classes can communicate with each other (or other code running in VS) using custom messages (DkmCustomMessage).

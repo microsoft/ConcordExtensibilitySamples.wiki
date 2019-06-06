@@ -6,6 +6,7 @@
 * [Overview](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Overview)
 * [Concord Architecture](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture)
 * [Getting troubleshooting logs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Getting-troubleshooting-logs)
+* [Tips for debugging extensions](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Tips-for-debugging-extensions)
 * [Component Discovery and Configuration](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-discovery-and-configuration)
 * [Component Levels](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels)
 * [Navigating the Concord API](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Navigating-the-Concord-API)

@@ -6,7 +6,7 @@ Extensions will load into an msvsmon.exe process if either: (1) they are configu
 
 The best way to debug these:
 
-1. Install the [Microsoft Child Process Debugging Power Tool](https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool) into Visual Studio.
+1. Install the [Microsoft Child Process Debugging Power Tool](https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool) into Visual Studio using the Extension Manager.
 2. Configure your startup project (example: vsix.csproj) to use either native-only or native+managed (interop) debugging. If your startup project is already a VC project (.vcxproj), this is the default. If your startup project is a C# project, see [below](#enabling-native-debugging-if-you-have-a-csproj-as-your-startup-project).
 3. Open 'Debug->Other Debug Targets->Child Process Debugging Settings' to configure the child process debugger.
 4. Check the checkbox to 'Enable Child Process Debugging'

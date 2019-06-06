@@ -45,7 +45,9 @@ This approach is best as long as you don't need to debug any managed code runnin
     * Change 'Executable' to the path to devenv.exe (example: C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\Common7\IDE\devenv.exe)
     * Change 'Application arguments' to '/rootsuffix Exp'
     * Change 'Working directory' to the directory of devenv.exe
-* Make this new project your starting project
+* Make this new project your starting project.
+
+Now you can quickly toggle between managed-only debugging and native-only debugging just by switching your startup project.
 
 ### Configuring Just My Code
 

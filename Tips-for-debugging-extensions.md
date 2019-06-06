@@ -58,3 +58,7 @@ If your are managed debugging, there are two Tools->Options->Debugging->General 
 For best performance, you want to leave these in the default state -- Just My Code (JMC) checked, suppress JIT optimizations unchecked. This will also break, by default, if your code raises an exceptions to Visual Studio. This isn't always what you want -- sometimes your extension is probably supposed to throw an exception. But it is usually a good default and you can configure the specific exception types that you don't want to stop on, such as maybe 'NotImplementedException' to stop breaking when the exception is 'User Unhandled'.
 
 If your are investigating a failure that is happening in some other part of Visual Studio and can be useful to temporarily change both of these -- uncheck JMC and check suppress JIT optimizations. Now the output window will show you all the exceptions raised, and you can configure the debugger to break on ones that you think might be causing your problem.
+
+### Logs
+
+If you haven't already looked at [method logs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Getting-troubleshooting-logs) you might want to do so. For some problems, like understanding why your component isn't getting called, logs are better than debugging.

@@ -1,6 +1,6 @@
 This page contains tips for better debugging of Concord extensions in particular, and, to some degree at least, Visual Studio all up.
 
-### Debugging extensions loaded into msvsmon.exe processes
+# Debugging extensions loaded into msvsmon.exe processes
 
 Extensions will load into an msvsmon.exe process if either: (1) they are configured to load into a [worker process](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Worker-Process-Remoting) -or- (2) are monitor components (components with a [component level](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels) less than 100,000) and the target process is 64-bit.
 
@@ -16,7 +16,7 @@ The best way to debug these:
 8. Hit F5 to start debugging
 
 
-### Enabling native debugging if you have a .csproj as your startup project
+## Enabling native debugging if you have a .csproj as your startup project
 
 If you have a .csproj as your startup project it is still sometimes useful to launch Visual Studio with native debugging enabled. There are three ways to do this:
 
@@ -49,7 +49,7 @@ This approach is best as long as you don't need to debug any managed code runnin
 
 Now you can quickly toggle between managed-only debugging and native-only debugging just by switching your startup project.
 
-### Configuring Just My Code
+# Configuring Just My Code
 
 If your are managed debugging, there are two Tools->Options->Debugging->General settings that can have a pretty significant impact on debugging experience:
 * Enable Just My Code

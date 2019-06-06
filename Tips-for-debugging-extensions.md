@@ -2,17 +2,17 @@ This page contains tips for better debugging of Concord extensions in particular
 
 ### Debugging extensions loaded into msvsmon.exe processes
 
-Extensions which are either loaded into a [worker process](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Worker-Process-Remoting) or are monitor components (components with a [comment level](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels) less than 100,000) -and- a 64-bit process is being debugged will be loaded into a msvsmon.exe process.
+Extensions will load into an msvsmon.exe process if either: (1) they are configured to load into a [worker process](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Worker-Process-Remoting) -or- (2) are monitor components (components with a [comment level](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels) less than 100,000) and the target process is 64-bit.
 
 The best way to debug these:
 
 1. Install the [Microsoft Child Process Debugging Power Tool](https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool) into Visual Studio.
-2. Configure your startup project (example: vsix.csproj) to use either native or interop debugging. If your startup project is already a VC project (.vcxproj), this is the default. If your startup project is a C# project, see [below](#enabling-native-debugging-if-you-have-a-csproj-as-your-startup-project).
+2. Configure your startup project (example: vsix.csproj) to use either native-only or native+managed (interop) debugging. If your startup project is already a VC project (.vcxproj), this is the default. If your startup project is a C# project, see [below](#enabling-native-debugging-if-you-have-a-csproj-as-your-startup-project).
 3. Open 'Debug->Other Debug Targets->Child Process Debugging Settings' to configure the child process debugger.
 4. Check the checkbox to 'Enable Child Process Debugging'
-5. Set the '<All other processes>' action to 'Do not debug'
+5. Set the '\<All other processes\>' action to 'Do not debug'
 6. Click the blank row in the process list, and add an entry for msvsmon.exe
-7. Set the 'Debugger Type' value to what is appropriate for your extension (ex: 'Managed (v4.6, v4.5, v4.0)' if your extension is implemented in managed code).
+7. Set the 'Debugger Type' value to what is appropriate for your extension (example: 'Managed (v4.6, v4.5, v4.0)' if your extension is implemented in managed code).
 8. Hit F5 to start debugging
 
 
@@ -20,11 +20,12 @@ The best way to debug these:
 
 If you have a .csproj as your startup project it is still sometimes useful to launch Visual Studio with native debugging enabled. There are three ways to do this:
 
-1: Enable both managed and native debugging at the same time -- right click on your startup project and bring up project properties. Then switch to the 'Debug' tab and check the 'Enable native code debugging' checkbox. This setting is probably the best option as long as the performance of Visual Studio is acceptable in this mode. Note that if you find things are running too slow, two things that might help in addition to the other options here:
+#### Option #1: Enable both managed and native debugging at the same time 
+Right click on your startup project and bring up project properties. Then switch to the 'Debug' tab and check the 'Enable native code debugging' checkbox. This setting is probably the best option as long as the performance of Visual Studio is acceptable in this mode. Note that if you find things are running too slow, two things that might help in addition to the other options here:
 * Review your [Just My Code settings](#configuring-just-my-code)
 * If your target VS is doing something very intensive (example: loading a large .vcxproj) consider if there are ways to avoid this such as opening the build executable an an exe project instead of the real project.
 
-2: Hand edit your .csproj to enable native-only debugging --
+#### Option #2: Hand edit your .csproj to enable native-only debugging
 * Right click on the startup project and unload it
 * Right click again and edit it
 * Inside a `<PropertyGroup>` add: 
@@ -34,11 +35,11 @@ If you have a .csproj as your startup project it is still sometimes useful to la
 ```
 * Right click on your project and reload it + set it as the startup project
 
-This approach is best as long as you don't need to debug any native code in Visual Studio, and you aren't frequently wanting to switch back and forth between managed-only and native-only debugging.
+This approach is best as long as you don't need to debug any managed code running in devenv.exe, and you aren't frequently wanting to switch back and forth between managed-only and native-only debugging.
 
-3: Add a dummy .vcxproj to your solution just for debugging
+#### Option #3: Add a dummy .vcxproj to your solution just for debugging
 * Add a new C++ console app to your solution. Make call it something like 'NativeDebugDevenv'.
-* Right click on your new project, and go to Build Dependencies->Project Dependencies, and make your new project dependent on the real startup project
+* Right click on your new project, and go to Build Dependencies->Project Dependencies, and make your new project dependent on the real startup project. This will make it so your real project will build as part of F5.
 * Right click on the project again and open project properties. Go to the 'Debug' tab, and make these changes:
     * Change 'Launch' to 'Executable'
     * Change 'Executable' to the path to devenv.exe (example: C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\Common7\IDE\devenv.exe)
@@ -52,5 +53,6 @@ If your are managed debugging, there are two Tools->Options->Debugging->General 
 * Enable Just My Code
 * Suppress JIT optimizations on module load (Managed only)
 
-For best performance, you want to leave these in the default state -- Just My Code (JMC) checked, suppress JIT optimizations unchecked
-If your are investigating a failure that is happening in some other part of Visual Studio and can be useful to temporarily change both of these -- uncheck JMC and check suppress JIT optimizations.
+For best performance, you want to leave these in the default state -- Just My Code (JMC) checked, suppress JIT optimizations unchecked. This will also break, by default, if your code raises an exceptions to Visual Studio which at least sometimes is very helpful.
+
+If your are investigating a failure that is happening in some other part of Visual Studio and can be useful to temporarily change both of these -- uncheck JMC and check suppress JIT optimizations. Now the output window will show you all the exceptions raised, and you can configure the debugger to break on ones that you think might be causing your problem.

@@ -40,11 +40,10 @@ This approach is best as long as you don't need to debug any managed code runnin
 #### Option #3: Add a dummy .vcxproj to your solution just for debugging
 * Add a new C++ console app to your solution. Make call it something like 'NativeDebugDevenv'.
 * Right click on your new project, and go to Build Dependencies->Project Dependencies, and make your new project dependent on the real startup project. This will make it so your real project will build as part of F5.
-* Right click on the project again and open project properties. Go to the 'Debug' tab, and make these changes:
-    * Change 'Launch' to 'Executable'
-    * Change 'Executable' to the path to devenv.exe (example: C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\Common7\IDE\devenv.exe)
-    * Change 'Application arguments' to '/rootsuffix Exp'
-    * Change 'Working directory' to the directory of devenv.exe
+* Right click on the project again and open project properties. Go to the 'Debugging' tab, and make these changes:
+    * Change 'Command' to `$(DevEnvDir)devenv.exe`
+    * Change 'Command arguments' to `/rootsuffix Exp`
+    * Change 'Working directory' to `$(DevEnvDir)`
 * Make this new project your starting project.
 
 Now you can quickly toggle between managed-only debugging and native-only debugging just by switching your startup project.

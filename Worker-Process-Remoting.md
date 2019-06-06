@@ -32,4 +32,4 @@ In addition to implementing IDE-only interfaces, there are also a few other case
 
 # Debugging
 
-See [Tips for debugging extensions]([Tips for debugging extensions](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Tips-for-debugging-extensions) for information about debugging extensions loaded into worker processes.
+See [Tips for debugging extensions](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Tips-for-debugging-extensions) for information about debugging extensions loaded into worker processes.

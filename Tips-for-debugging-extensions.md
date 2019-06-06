@@ -20,7 +20,9 @@ The best way to debug these:
 
 If you have a .csproj as your startup project it is still sometimes useful to launch Visual Studio with native debugging enabled. There are three ways to do this:
 
-1: Enable both managed and native debugging at the same time -- right click on your startup project and bring up project properties. Then switch to the 'Debug' tab and check the 'Enable native code debugging' checkbox. This setting is probably the best option as long as the performance of Visual Studio is acceptable in this mode.
+1: Enable both managed and native debugging at the same time -- right click on your startup project and bring up project properties. Then switch to the 'Debug' tab and check the 'Enable native code debugging' checkbox. This setting is probably the best option as long as the performance of Visual Studio is acceptable in this mode. Note that if you find things are running too slow, two things that might help in addition to the other options here:
+* Review your [Just My Code settings](#configuring-just-my-code)
+* If your target VS is doing something very intensive (example: loading a large .vcxproj) consider if there are ways to avoid this such as opening the build executable an an exe project instead of the real project.
 
 2: Hand edit your .csproj to enable native-only debugging --
 * Right click on the startup project and unload it

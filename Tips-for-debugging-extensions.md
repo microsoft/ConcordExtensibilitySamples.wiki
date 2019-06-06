@@ -44,7 +44,7 @@ This approach is best as long as you don't need to debug any managed code runnin
     * Change 'Command' to `$(DevEnvDir)devenv.exe`
     * Change 'Command arguments' to `/rootsuffix Exp`
     * Change 'Working directory' to `$(DevEnvDir)`
-* Make this new project your starting project.
+* Make this new project your startup project.
 
 Now you can quickly toggle between managed-only debugging and native-only debugging just by switching your startup project.
 

@@ -29,3 +29,7 @@ In addition to implementing IDE-only interfaces, there are also a few other case
 * If you need to immediately be notified of events (implement a 'IDkm\*Received' or 'IDkm\*Notification' interfaces). Unlike in the IDE, events that originate in the IDE (or monitor) will not be immediately dispatched to the worker process but rather this notification is deferred until the next call between the IDE and the worker process.
 
 3: If your component is implemented in native C++, you need to make sure that your extension includes both an x86 and an x64 implementation of your component, and any of its dependencies. It is important to have an x64 implementation because worker processes always run as an x64 process (even when an x86 process is being debugged). It is important to have an x86 in case the user has worker process remoting disabled (such as when the user is on a non-x64 OS). See [here](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Installing-Concord-Extensions#installing-both-an-x86-and-x64-implementation) for more information.
+
+# Debugging
+
+See [Tips for debugging extensions]([Tips for debugging extensions](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Tips-for-debugging-extensions) for information about debugging extensions loaded into worker processes.

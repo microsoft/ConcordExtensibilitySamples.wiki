@@ -43,3 +43,12 @@ This approach is best as long as you don't need to debug any native code in Visu
     * Change 'Application arguments' to '/rootsuffix Exp'
     * Change 'Working directory' to the directory of devenv.exe
 * Make this new project your starting project
+
+### Configuring Just My Code
+
+If your are managed debugging, there are two Tools->Options->Debugging->General settings that can have a pretty significant impact on debugging experience:
+* Enable Just My Code
+* Suppress JIT optimizations on module load (Managed only)
+
+For best performance, you want to leave these in the default state -- Just My Code (JMC) checked, suppress JIT optimizations unchecked
+If your are investigating a failure that is happening in some other part of Visual Studio and can be useful to temporarily change both of these -- uncheck JMC and check suppress JIT optimizations.

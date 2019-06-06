@@ -12,9 +12,16 @@ The best way to debug these:
 4. Check the checkbox to 'Enable Child Process Debugging'
 5. Set the '\<All other processes\>' action to 'Do not debug'
 6. Click the blank row in the process list, and add an entry for msvsmon.exe
-7. Set the 'Debugger Type' value to what is appropriate for your extension (example: 'Managed (v4.6, v4.5, v4.0)' if your extension is implemented in managed code).
+7. Set the 'Debugger Type' value to what is appropriate for your extension (example: 'Managed (v4.6, v4.5, v4.0)' if your extension is implemented in managed code). You may want to enable 'Managed + Native' debugging to prevent msvsmon from timing out.
 8. Hit F5 to start debugging
 
+## Msvsmon timeout while debugging
+If you debug the devenv.exe process with a native debugger and either don't debug msvsmon.exe, or you debug msvsmon.exe with a non-native debugger, and if you sit in break state for more than three minutes msvsmon will timeout and abort. You can work around this problem be either:
+1. In child process debug settings, enable 'Managed + Native' debugging for msvsmon.exe instead of managed-only debugging
+
+-or-
+
+2. If you are in break state for msvsmon, but you are only attaching to devenv.exe for use by the child process debugger than you can work around this problem by going to Tools->Options->Debugging->General, uncheck 'Break all processes when one process breaks'. This will keep the debugger from breaking into the devenv.exe process when the debugger is stopped for managed debugging msvsmon.exe.
 
 ## Enabling native debugging if you have a .csproj as your startup project
 

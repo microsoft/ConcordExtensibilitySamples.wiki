@@ -2,7 +2,7 @@ This page contains tips for better debugging of Concord extensions in particular
 
 # Debugging extensions loaded into msvsmon.exe processes
 
-Extensions will load into an msvsmon.exe process if either: (1) they are configured to load into a [worker process](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Worker-Process-Remoting) -or- (2) are monitor components (components with a [component level](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels) less than 100,000) and the target process is 64-bit.
+Extensions will load into an msvsmon.exe process if either: (1) they are configured to load into a [worker process](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Worker-Process-Remoting) -or- (2) they are monitor components (components with a [component level](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Component-Levels) less than 100,000) and the target process is 64-bit.
 
 The best way to debug these:
 

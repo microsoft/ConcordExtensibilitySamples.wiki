@@ -7,7 +7,7 @@ Extensions which are either loaded into a [worker process](https://github.com/Mi
 The best way to debug these:
 
 1. Install the [Microsoft Child Process Debugging Power Tool](https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool) into Visual Studio.
-2. Configure your startup project (example: vsix.csproj) to use either native or interop debugging. If your startup project is already a VC project (.vcxproj), this is the default. If your startup project is a C# project, see below.
+2. Configure your startup project (example: vsix.csproj) to use either native or interop debugging. If your startup project is already a VC project (.vcxproj), this is the default. If your startup project is a C# project, see [below](#enabling-native-debugging-if-you-have-a-csproj-as-your-startup-project).
 3. Open 'Debug->Other Debug Targets->Child Process Debugging Settings' to configure the child process debugger.
 4. Check the checkbox to 'Enable Child Process Debugging'
 5. Set the '<All other processes>' action to 'Do not debug'

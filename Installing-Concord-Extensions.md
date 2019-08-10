@@ -22,4 +22,4 @@ The [CppCustomVisualizer](https://github.com/Microsoft/ConcordExtensibilitySampl
 
 ### 2: Install to debugger directory
 
-In addition to method 1, the debugger still supports loading any extensions that it finds in Common7\Packages\Debugger. So another option is to install to that directory.
+In addition to method 1, the debugger still supports loading any extensions that it finds in Common7\Packages\Debugger. So another option is to install to that directory. This method will only work for extensions that load in devenv (NOT in msvsmon for either Worker Process remoting or for monitor side components).

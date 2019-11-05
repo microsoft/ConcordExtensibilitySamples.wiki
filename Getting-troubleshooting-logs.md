@@ -13,7 +13,6 @@ Unfortunately, unless you are using Visual Studio 2017 version 15.8 or newer, th
 4. Now you are free to start using the debugger in the experimental instance.
 5. If at any point you want to check if method logging is still enabled, run: `"%DevEnvDir%vsregedit.exe" read "%VSINSTALLDIR:~0,-1%" Exp HKLM Debugger EngineDiagEnableState DWORD`
 
-
 ## Enabling logging in a NON-Experimental instance
 
 The Visual Studio SDK ships with a script to enable/disable/dump logging state. To use it, go to the Windows Start Menu, and open a Developer Command Prompt. Then run the following:
@@ -24,6 +23,14 @@ cd /d "%VSINSTALLDIR%\VSSDK\VisualStudioIntegration\Tools\Bin"
 ```
 
 To restore logging to the default (disabled) state, use `SetEngineLogMode.cmd default "%VSINSTALLDIR%"`.
+
+## Enable logging in the msvsmon.exe process
+
+For either remote debugging, or for local scenarios that require a 64-bit worker process, code will be loaded into msvsmon.exe. If you would like logging from msvsmon.exe you need to manually set the following registry key:
+
+1. Open a command prompt as an administrator
+2. Run: `reg add HKLM\Software\Microsoft\VisualStudio\16.0\Debugger /v EngineDiagEnableState /t REG_DWORD /d 2 /f /reg:32` replacing '16.0' with whatever version of the remote debugger you want.
+3. When you are done, remove the key with: `reg delete HKLM\Software\Microsoft\VisualStudio\16.0\Debugger /v EngineDiagEnableState /reg:32 /f`
 
 ## Viewing logs
 

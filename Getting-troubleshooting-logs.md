@@ -13,6 +13,8 @@ Unfortunately, unless you are using Visual Studio 2017 version 15.8 or newer, th
 4. Now you are free to start using the debugger in the experimental instance.
 5. If at any point you want to check if method logging is still enabled, run: `"%DevEnvDir%vsregedit.exe" read "%VSINSTALLDIR:~0,-1%" Exp HKLM Debugger EngineDiagEnableState DWORD`
 
+If you would also like logging for the msvsmon.exe process, [see below](#enable-logging-in-the-msvsmonexe-process).
+
 ## Enabling logging in a NON-Experimental instance
 
 The Visual Studio SDK ships with a script to enable/disable/dump logging state. To use it, go to the Windows Start Menu, and open a Developer Command Prompt. Then run the following:

@@ -26,6 +26,8 @@ cd /d "%VSINSTALLDIR%\VSSDK\VisualStudioIntegration\Tools\Bin"
 
 To restore logging to the default (disabled) state, use `SetEngineLogMode.cmd default "%VSINSTALLDIR%"`.
 
+If you would also like logging for the msvsmon.exe process, [see below](#enable-logging-in-the-msvsmonexe-process).
+
 ## Enable logging in the msvsmon.exe process
 
 For either remote debugging, or for local scenarios that require a 64-bit worker process, code will be loaded into msvsmon.exe. If you would like logging from msvsmon.exe you need to manually set the following registry key:

@@ -20,7 +20,7 @@ Natvis documentation can be found on [docs.microsoft.com](https://docs.microsoft
 To run the sample in Visual Studio, open CppCustomVisualizer.sln from the CppCustomVisualizer directory.  Then do the following:
 
 1. In Solution Explorer, right click on the 'vsix' project and use ‘Set As StartUp Project’.
-1. Using the solution/platform configurations drop down menu from the toolbar, make sure that the solution configuration is 'Debug' and the platform is 'x86'.
+1. Using the solution/platform configurations drop down menu from the toolbar, make sure that the solution configuration is 'Debug' and the platform is 'x86' (**IMPORTANT will not work if the platform is 'x64', which is the default**).
 1. If you using Visual Studio 2019 and you want to debug the extension, install the [Microsoft Child Process Debugging Power Tool](https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool).
 1. Hit F5 to launch an experimental instance of Visual Studio under the debugger. NOTE: This project pulls in some NuGet packages so Visual Studio will need to be able to download packages during build.  If downloading packages fails, make sure 'Allow NuGet to download missing packages during build.' from Tools -> Options -> NuGet Package Manager, is checked.
 1. In the Experimental Instance:

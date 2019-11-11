@@ -31,7 +31,7 @@ For situations where its not possible to select an implementation entirely throu
 ```C#
     class Example: IDkmExample
     {
-        string IExample.ExampleMethod(DkmExample exampleObject, int argument)
+        string IDkmExample.ExampleMethod(DkmExample exampleObject, int argument)
         {
             if (argument == 0)
             {

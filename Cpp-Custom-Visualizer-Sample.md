@@ -19,15 +19,17 @@ Natvis documentation can be found on [docs.microsoft.com](https://docs.microsoft
 ## Running the Sample in Visual Studio
 To run the sample in Visual Studio, open CppCustomVisualizer.sln from the CppCustomVisualizer directory.  Then do the following:
 
-1. In Solution Explorer, right click on the 'vsix' project and use ‘Set As StartUp Project’.
+1. In Solution Explorer, right click on the 'vsix' project and use 'Set As StartUp Project'.
 1. Using the solution/platform configurations drop down menu from the toolbar, make sure that the solution configuration is 'Debug' and the platform is 'x86' (**IMPORTANT will not work if the platform is 'x64', which is the default**).
 1. If you using Visual Studio 2019 and you want to debug the extension, install the [Microsoft Child Process Debugging Power Tool](https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool).
 1. Hit F5 to launch an experimental instance of Visual Studio under the debugger. NOTE: This project pulls in some NuGet packages so Visual Studio will need to be able to download packages during build.  If downloading packages fails, make sure 'Allow NuGet to download missing packages during build.' from Tools -> Options -> NuGet Package Manager, is checked.
 1. In the Experimental Instance:
-    * The experimantal instance should load the 'TargetApp' project
+    * The experimental instance should load the 'TargetApp' project
     * Hit F5 to build and run 'TargetApp' under the debugger 
     * The debugger should stop at the `__debugbreak();` line
     * Evaluate `creationTime` in the watch window. If everything worked correctly, you should see `creationTime` visualized as a date time rather than two raw 32-bit unsigned integers.
+
+If hitting F5 on the vsix project doesn't cause an experimental instance of VS to start, see [troubleshooting instructions](#if-debug-launch-doesnt-start-visual-studio-correctly) below.
 
 ## Browsing the CppCustomVisualizer project
 
@@ -57,3 +59,18 @@ The 'vsix' directory contains a project file used to package the sample into a .
 #### TargetApp Directory
 
 The 'TargetApp' directory contains just an example project that uses FILETIME that we will debug to show the sample in action.
+
+## Troubleshooting
+
+### If Debug Launch doesn't start Visual Studio correctly
+
+When you 'F5' from your primary Visual Studio instance on the vsix project, it should start up a second 'experimental' instance of Visual Studio, and this experimental instance should load the 'TargetApp' project. If this isn't happening for you, a few troubleshooting steps:
+
+1. Make sure that your startup project is the vsix project, and the solution/platform is Debug/x86.
+2. Right click on the vsix project in solution explorer and bring up project properties. Then switch to the 'Debugging' tab, and make sure that the settings are correct:
+    * 'Debugger to launch' is 'Local Windows Debugger'
+    * 'Command' is '$(DevEnvDir)devenv.exe'
+    * 'Command Arguments' is '/rootsuffix Exp $(SolutionDir)\TargetApp\TargetApp.sln'
+    * 'Working Directory' is '$(ProjectDir)'
+
+If your debugging project settings are different then somehow the project system must have decided to ignore the defaults set in 'vsix.vcxproj'. You could try to force the project system to go back to the defaults by closing your solution, deleting `ConcordExtensibilitySamples\CppCustomVisualizer\vsix\vsix.vcxproj.user` and then reopening the solution. You could also just correct these settings by hand by pasting in these values into project properties.

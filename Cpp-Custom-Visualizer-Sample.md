@@ -68,9 +68,9 @@ When you 'F5' from your primary Visual Studio instance on the vsix project, it s
 
 1. Make sure that your startup project is the vsix project, and the solution/platform is Debug/x86.
 2. Right click on the vsix project in solution explorer and bring up project properties. Then switch to the 'Debugging' tab, and make sure that the settings are correct:
-    * 'Debugger to launch' is 'Local Windows Debugger'
-    * 'Command' is '$(DevEnvDir)devenv.exe'
-    * 'Command Arguments' is '/rootsuffix Exp $(SolutionDir)\TargetApp\TargetApp.sln'
-    * 'Working Directory' is '$(ProjectDir)'
+    * 'Debugger to launch' is `Local Windows Debugger`
+    * 'Command' is `$(DevEnvDir)devenv.exe`
+    * 'Command Arguments' is `/rootsuffix Exp $(SolutionDir)\TargetApp\TargetApp.sln`
+    * 'Working Directory' is `$(ProjectDir)`
 
 If your debugging project settings are different then somehow the project system must have decided to ignore the defaults set in 'vsix.vcxproj'. You could try to force the project system to go back to the defaults by closing your solution, deleting `ConcordExtensibilitySamples\CppCustomVisualizer\vsix\vsix.vcxproj.user` and then reopening the solution. You could also just correct these settings by hand by pasting in these values into project properties.

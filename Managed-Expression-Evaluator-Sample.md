@@ -14,6 +14,7 @@ The sample compiler and EE are in the "Iris" directory at the root of the repo. 
 
 ## Building the Sample
 
+1. Ensure you have the [Visual Studio Extension Development workload](https://docs.microsoft.com/en-us/visualstudio/extensibility/installing-the-visual-studio-sdk) installed.
 1. First clone the repository (or a fork of the repo) to your local machine.
 1. Open and build Iris.sln in Visual Studio
 

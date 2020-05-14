@@ -16,7 +16,7 @@ The Microsoft C++ compiler provides a nice feature to make this easier - you can
 ```C++
 struct __declspec(uuid("09BFA72F-9E16-42FF-9957-AB59A5765AA1")) IBanana : public IFruit
 {
-    HRESULT GetLength(_Out_ uint32_t* pLength) = 0;
+    virtual HRESULT GetLength(_Out_ uint32_t* pLength) = 0;
 };
 
 bool IsBanana(_In_ IFruit* pFruit)

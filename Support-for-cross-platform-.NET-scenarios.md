@@ -1,6 +1,6 @@
 # Work in progress
 
-### This documentation describes a feature which has not yet been released. Its unlikely, but possible, that the details may change before release.
+### This documentation describes a feature which has not yet been released. It's unlikely, but possible, that the details may change before release.
 
 # Scenario
 
@@ -9,14 +9,14 @@ In addition to supporting .NET and Native debugging in Visual Studio on Microsof
 * Remote Linux debugging from Visual Studio -- Docker Linux launch, WSL launch, SSH or Docker attach, etc
 * Local and remote CoreCLR (.NET Core/.NET 5+) debugging in Visual Studio for Mac
 
-In all these cases, the way debugging works is to run on the same computer as the target process in a stand alone debugger process -- either vsdbg or vsdbg-ui. This standalone process will communicate to the client IDE over the [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/), though this is largely all abstracted away from a Concord component.
+In all these cases, the way debugging works is to run on the same computer as the target process in a standalone debugger process -- either vsdbg or vsdbg-ui. This standalone process will communicate to the client IDE over the [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/), though this is largely all abstracted away from a Concord component.
 
 This page provides information on how to support these scenarios in your Concord extension.
 
 # Installing an extension
 
 Here are the required steps to register a Concord extension in these scenarios:
-1. Compile for .NET Core / Linux -- this may go without saying, but if your extension is targeting the full .NET Framework then it isn't going to run on Linux/Mac. The easiest option here is to convert your project file to a .NET Core style 'sdk' project, and target .NET Standard 2.0. This should allow your extension to run in both recent versions of Visual Studio, and in these cross-platform scenarios. Alternatively you can compile twice to target multiple frameworks if there are .NET Core features that you want to take advantage of which are not apart of .NET Standard. If your extension is written in C++: this scenario isn't tested, but theoretically you could use clang with msvc extensions enabled along with some subset of [CoreCLR PAL headers](https://github.com/dotnet/runtime/tree/v5.0.2/src/coreclr/src/pal/inc) definitions to make this work.
+1. Compile for .NET Core / Linux -- this may go without saying, but if your extension is targeting the full .NET Framework then it isn't going to run on Linux/Mac. The easiest option here is to convert your project file to a .NET Core style 'sdk' project, and target .NET Standard 2.0. This should allow your extension to run in both recent versions of Visual Studio, and in these cross-platform scenarios. Alternatively, you can compile twice to target multiple frameworks if there are .NET Core features that you want to take advantage of which are not part of .NET Standard. Note that vsdbg/vsdbg-ui has its own copy of .NET Core which excludes assemblies that we don't use (ex: ASP.NET Core). If your extension depends on one of these, please contact the debugger team about potentially adding it. If your extension is written in C++: this scenario isn't tested, but theoretically you could use clang with msvc extensions enabled along with some subset of [CoreCLR PAL headers](https://github.com/dotnet/runtime/tree/v5.0.2/src/coreclr/src/pal/inc) definitions to make this work.
 2. If you have a .pkgdef to register a language GUID under AD7Metrics, you need to author a .vsdbg-config.json (see more info below)
 3. Deploy your .dll+.vsdbgconfig+.vsdbg-config.json (if you have one) to the target system. For Visual Studio Code support, probably the best option would be to package this as part of a Visual Studio Code extension. At least currently, there is no support for automatic deployment for remote debugging from any of the IDEs. So you likely want to provide some sort of gzip along with instructions to your customers.
 4. Register your extension with vsdbg/vsdbg-ui. On startup, vsdbg/vsdbg-ui will scan for .link files under $HOME/.dotnet/vsdbg-extensions to discover installed extensions. See below for more information.
@@ -40,7 +40,7 @@ Example:
 
 ## .link files
 
-As indicated above, vsdbg/vsdbg-ui will use .link files to find installed extensions. The way this works is that your extension's installer should write a single-line UTF-8 text file to $HOME/.dotnet/vsdbg-extensions/<Your-Company-and-Extension-Name>.link (where $HOME is replaced with %USERPROFILE% on Windows). The content of this file is the full path to the directory where your extension is installed (the directory containing your .vsdconfig file(s)). Blank lines, and lines that start with a '#' are ignored.
+As indicated above, vsdbg/vsdbg-ui will use .link files to find installed extensions. The way this works is that your extension's installer should write a single-line UTF-8 text file to $HOME/.dotnet/vsdbg-extensions/\<Your-Company-and-Extension-Name\>.link (where $HOME is replaced with %USERPROFILE% on Windows). The content of this file is the full path to the directory where your extension is installed (the directory containing your .vsdconfig file(s)). Blank lines, and lines that start with a '#' are ignored.
 
 Example:
 ```

@@ -1,0 +1,36 @@
+{
+  "$id": "https://aka.ms/vs/vsdbg-config-schema",
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Microsoft Visual Studio debugger schema for '.vsdbg-config.json' files",
+  "type": "object",
+  "properties": {
+    "languages": {
+      "type": "array",
+      "description": "The languages to register with vsdbg",
+      "items": {
+        "$ref": "#/definitions/LanguageConfiguration"
+      }
+    }
+  },
+  "definitions": {
+    "LanguageConfiguration": {
+      "type": "object",
+      "description": "Configuration for a programming language to register with vsdbg",
+      "properties": {
+        "languageId": {
+          "type": "string",
+          "description": "GUID identifying the language. This is the same GUID which is placed in symbol files."
+        },
+        "vendorId": {
+          "type": "string",
+          "description": "The GUID identifying the compiler vendor. This is the same GUID which is placed in the symbol file."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the language"
+        }
+      },
+      "required": [ "languageId", "vendorId", "name" ]
+    }
+  }
+}

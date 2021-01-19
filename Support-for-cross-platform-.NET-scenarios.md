@@ -23,11 +23,12 @@ Here are the required steps to register a Concord extension in these scenarios:
 
 ## .vsdbg-config.json files
 
-As stated above, .vsdbg-config.json files are a replacement for various configuration registry keys that are used in full Visual Studio. Currently they are just used to register a language. You should drop this file next to your .vsdconfig.
+As stated above, .vsdbg-config.json files are a replacement for various configuration registry keys that are used in full Visual Studio. Currently they are just used to register a language. You should drop this file next to your .vsdconfig. Comments are not supported. 
 
 Example:
 ```json
 {
+  "$schema": "https://aka.ms/vs/vsdbg-config-schema",
   "languages": [
     {
       "languageId": "{f40a557a-5e53-4479-9b83-7a2a450c1615}",

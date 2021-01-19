@@ -9,7 +9,7 @@ In addition to supporting .NET and Native debugging in Visual Studio on Microsof
 * Remote Linux debugging from Visual Studio -- Docker Linux launch, WSL launch, SSH or Docker attach, etc
 * Local and remote CoreCLR (.NET Core/.NET 5+) debugging in Visual Studio for Mac
 
-In all these cases, the way debugging works is to run on the same computer as the target process in a standalone debugger process -- either vsdbg or vsdbg-ui. This standalone process will communicate to the client IDE over the [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/), though this is largely all abstracted away from a Concord component.
+In all these cases, the way debugging works is to run on the same computer as the target process in a standalone debugger process -- either vsdbg or vsdbg-ui. This standalone process will communicate to the client IDE over the [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/), though this is largely all abstracted away from a Concord component. Unlike in Visual Studio scenarios, there is no msvsmon.exe process. Instead the vsdbg/vsdbg-ui process will always match the bitness of the target.
 
 This page provides information on how to support these scenarios in your Concord extension.
 

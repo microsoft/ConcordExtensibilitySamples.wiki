@@ -20,7 +20,7 @@ Here are the required steps to make a Concord extension work in these scenarios:
 2. If you have a .pkgdef to register a language GUID under AD7Metrics, you need to author a .vsdbg-config.json (see more info below)
 3. Deploy your .dll+.vsdbgconfig+.vsdbg-config.json (if you have one) to the target system. For Visual Studio Code support, probably the best option would be to package this as part of a Visual Studio Code extension. At least currently, there is no support for automatic deployment for remote debugging from any of the IDEs. So you likely want to provide some sort of gzip along with instructions to your customers.
 4. Register your extension with vsdbg/vsdbg-ui. On startup, vsdbg/vsdbg-ui will scan for .link files under $HOME/.dotnet/vsdbg-extensions to discover installed extensions. See below for more information.
-5. *VS Code only*: A VS Code extension needs to be registered with VS Code to indicate breakpoints are supported in your language. Here is an example of doing so with the C# extension: https://github.com/OmniSharp/omnisharp-vscode/blob/f1f7096369299bd63aa2b5092d6c209a6349f637/package.json#L1030
+5. *VS Code only*: A VS Code extension needs to be registered with VS Code to indicate breakpoints are supported in your language. Here is an example of doing so with the C# extension: [breakpoint registration](https://github.com/OmniSharp/omnisharp-vscode/blob/f1f7096369299bd63aa2b5092d6c209a6349f637/package.json#L1030), [language registration](https://github.com/OmniSharp/omnisharp-vscode/blob/f1f7096369299bd63aa2b5092d6c209a6349f637/package.json#L3612)
 
 ## .vsdbg-config.json files
 

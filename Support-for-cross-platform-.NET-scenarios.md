@@ -13,13 +13,14 @@ In all these cases, the way debugging works is to run on the same computer as th
 
 This page provides information on how to support these scenarios in your Concord extension.
 
-# Installing an extension
+# Making an extension work for these scenarios
 
-Here are the required steps to register a Concord extension in these scenarios:
+Here are the required steps to make a Concord extension work in these scenarios:
 1. Compile for .NET Core / Linux -- this may go without saying, but if your extension is targeting the full .NET Framework then it isn't going to run on Linux/Mac. The easiest option here is to convert your project file to a .NET Core style 'sdk' project, and target .NET Standard 2.0. This should allow your extension to run in both recent versions of Visual Studio, and in these cross-platform scenarios. Alternatively, you can compile twice to target multiple frameworks if there are .NET Core features that you want to take advantage of which are not part of .NET Standard. Note that vsdbg/vsdbg-ui has its own copy of .NET Core which excludes assemblies that we don't use (ex: ASP.NET Core). If your extension depends on one of these, please contact the debugger team about potentially adding it. If your extension is written in C++: this scenario isn't tested, but theoretically you could use clang with msvc extensions enabled along with some subset of [CoreCLR PAL headers](https://github.com/dotnet/runtime/tree/v5.0.2/src/coreclr/src/pal/inc) definitions to make this work.
 2. If you have a .pkgdef to register a language GUID under AD7Metrics, you need to author a .vsdbg-config.json (see more info below)
 3. Deploy your .dll+.vsdbgconfig+.vsdbg-config.json (if you have one) to the target system. For Visual Studio Code support, probably the best option would be to package this as part of a Visual Studio Code extension. At least currently, there is no support for automatic deployment for remote debugging from any of the IDEs. So you likely want to provide some sort of gzip along with instructions to your customers.
 4. Register your extension with vsdbg/vsdbg-ui. On startup, vsdbg/vsdbg-ui will scan for .link files under $HOME/.dotnet/vsdbg-extensions to discover installed extensions. See below for more information.
+5. VS Code only: A VS Code extension needs to be registered with VS Code to indicate breakpoints are supported in your language. Here is an example of doing so with the C# extension: https://github.com/OmniSharp/omnisharp-vscode/blob/f1f7096369299bd63aa2b5092d6c209a6349f637/package.json#L1030
 
 ## .vsdbg-config.json files
 

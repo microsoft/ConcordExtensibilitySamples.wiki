@@ -52,3 +52,22 @@ Example:
 # Debugging your extension
 
 TODO
+
+# Troubleshooting extension loading
+
+If your extension doesn't seem to be loading, here are a few troubleshooting steps:
+
+1: Check if vsdbg/vsdbg-ui indicates your extension is being loaded. At startup, it will print what extensions are being loaded as the first line after the vsdbg legal notice in the Debug pane of the Output Window (Visual Studio) or Debug Console (Visual Studio Code). It will also print a notice if there was a problem loading your extension (ex: the .link file is wrong). Example:
+
+```
+-------------------------------------------------------------------
+You may only use the Microsoft .NET Core Debugger (vsdbg) with
+Visual Studio Code, Visual Studio or Visual Studio for Mac software
+to help you develop and test your applications.
+-------------------------------------------------------------------
+Loading extensions from '/mnt/c/dd/ConcordExtensibilitySamples/Iris/xplat-package/bin/Debug/linux-x64'.
+Loaded '/usr/share/dotnet/shared/Microsoft.NETCore.App/5.0.0/System.Private.CoreLib.dll'. Skipped loading symbols. Module is optimized and the debugger option 'Just My Code' is enabled.
+```
+
+2: Check in the modules window to see if your extension really is loaded or not.
+3: Disable Just My Code in your debugger attached to vsdbg/vsdbg-ui, and check for any exceptions.

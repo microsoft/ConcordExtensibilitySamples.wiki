@@ -1,7 +1,3 @@
-# Work in progress
-
-### This documentation describes a feature which has not yet been released. It's unlikely, but possible, that the details may change before release.
-
 # Scenario
 
 In addition to supporting .NET and Native debugging in Visual Studio on Microsoft Windows, Concord also powers .NET debugging in various cross-platform scenarios:

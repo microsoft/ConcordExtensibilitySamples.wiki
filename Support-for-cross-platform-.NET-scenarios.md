@@ -51,7 +51,7 @@ Example:
 
 # Debugging your extension
 
-TODO
+See [Iris/xplat-package/README.md](https://github.com/microsoft/ConcordExtensibilitySamples/blob/main/Iris/xplat-package/README.md) for instructions.
 
 # Troubleshooting extension loading
 

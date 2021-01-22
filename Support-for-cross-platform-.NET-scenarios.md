@@ -70,4 +70,5 @@ Loaded '/usr/share/dotnet/shared/Microsoft.NETCore.App/5.0.0/System.Private.Core
 ```
 
 2: Check in the modules window to see if your extension really is loaded or not.
+
 3: Disable Just My Code in your debugger attached to vsdbg/vsdbg-ui, and check for any exceptions.

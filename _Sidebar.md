@@ -15,13 +15,14 @@
 * [Data Container API](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Data-Container-API)
 * [Creating and Closing Objects](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Creating-and-Closing-Objects)
 * [Expression Evaluators (EEs)](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Expression-Evaluators-Overview)
- * [.NET language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators)
- * [Native language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-Expression-Evaluators)
- * [Installing Extensions](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Installing-Concord-Extensions)
- * Implementing components in native code:
-     * [Quick intro to COM](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Quick-Intro-to-COM-for-Concord-development)
-     * [AddRef/Release-Semantics](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics)
- * [Worker Process Remoting](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Worker-Process-Remoting)
+* [.NET language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators)
+* [Native language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-Expression-Evaluators)
+* [Installing Extensions](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Installing-Concord-Extensions)
+* [.NET Cross-Platform (ex: Linux) support](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Support-for-cross-platform-.NET-scenarios)
+* Implementing components in native code:
+    * [Quick intro to COM](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Quick-Intro-to-COM-for-Concord-development)
+    * [AddRef/Release-Semantics](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics)
+* [Worker Process Remoting](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Worker-Process-Remoting)
 
 **Samples:**
 * [Hello World](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample)

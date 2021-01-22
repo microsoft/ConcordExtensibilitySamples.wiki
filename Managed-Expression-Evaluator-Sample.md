@@ -7,10 +7,10 @@ The sample compiler and EE are in the "Iris" directory at the root of the repo. 
 | --------- | ----------- |
 | FrontEndTest | Contains unit tests focused on the front end parts of the Iris compiler.  These tests can be run from within Visual Studio using "Test Explorer" or outside of Visual Studio by using MSTest. |
 | ic | This project is a command line driver for the Iris compiler. |
-| IrisCompiler | This project builds a .dll containing the code for the compiler itself.  This .dll is referenced by the command line driver as well as the EE component |
-| IrisExtension | This project containing all of the EE components as well as some registration information for the Iris language and EE.  [We'll go into more detail of IrisExtension below...](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Managed-Expression-Evaluator-Sample#implementation-of-irisextension) |
+| IrisCompiler | This project builds a .dll containing the code for the compiler itself.  This .dll is referenced by the command line driver as well as the EE component. |
+| IrisExtension | This project containing all of the EE components as well as some registration information for the Iris language and EE.  [We'll go into more detail of IrisExtension below...](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Managed-Expression-Evaluator-Sample#implementation-of-irisextension). |
 | IrisRuntime | This is the runtime .dll referenced by Iris programs.  It currently only contains two methods.  One method is used by the compiler to initialize string arrays.  The other is the implementation of `rand`. |
-| vsix | This project packages up IrisExtension and IrisCompiler into an extension for Visual Studio |
+| vsix | This project packages up IrisExtension and IrisCompiler into an extension for Visual Studio. |
 | xplat-package | This project is used to produce a folder containing the files needed to run IrisExtension in various cross-platform .NET scenarios (Linux debugging in any VS IDE, VS Code C# debugging on Windows, etc).
 | Programs | This folder contains sample programs written in the Iris language as well as a .cmd file for building them |
 
@@ -37,7 +37,7 @@ Following these steps should have created TicTacToe.dll and TicTacToe.pdb.  We c
 1. Open Iris.sln in Visual Studio (if you don't already have it loaded)
 1. Set IrisExtension as the Startup Project
 1. Run Visual Studio with the Extension using F5 (or Ctrl-F5 if you don't want to debug).
-1. This should cause a new "Experimental" instance of Visual Studio to start, and for it to open (ConcordExtensibilitySamples\Iris\Programs\TicTacToe.csproj). This is a dummy project file that has been configured to launch TicTacToe under the debugger. It is also configured to automatically build it.
+1. This should cause a new "Experimental" instance of Visual Studio to start, and for it to open ConcordExtensibilitySamples\Iris\Programs\TicTacToe.csproj. This is a dummy project file that has been configured to launch TicTacToe under the debugger. It is also configured to automatically build it.
 1. Push F10 (step)
 1. This should automatically open TicTacToe.iris and you'll be stopped at the "begin" of the main block.
 

@@ -22,6 +22,8 @@ Here are the required steps to make a Concord extension work in these scenarios:
 
 As stated above, .vsdbg-config.json files are a replacement for various configuration registry keys that are used in full Visual Studio. Currently they are just used to register a language. You should drop this file next to your .vsdconfig. Comments are not supported. 
 
+Note that Portable PDBs don't currently support vendor ids -- the Microsoft value of "{994b45c4-e6e9-11d2-903f-00c04fa302a1}" is always used. So you will want to register that value even if you also register your own vendor id.
+
 Example:
 ```json
 {
@@ -29,7 +31,7 @@ Example:
   "languages": [
     {
       "languageId": "{f40a557a-5e53-4479-9b83-7a2a450c1615}",
-      "vendorId": "{6745a2a0-d350-4b5f-bd9c-a459a5784318}",
+      "vendorId": "{994b45c4-e6e9-11d2-903f-00c04fa302a1}",
       "name": "Example Language Name"
     }
   ]

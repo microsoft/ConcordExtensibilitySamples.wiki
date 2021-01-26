@@ -17,6 +17,7 @@ Here are the required steps to make a Concord extension work in these scenarios:
 3. Deploy your .dll+.vsdconfig+.vsdbg-config.json (if you have one) to the target system. For Visual Studio Code support, probably the best option would be to package this as part of a Visual Studio Code extension. At least currently, there is no support for automatic deployment for remote debugging from any of the IDEs. So you likely want to provide some sort of gzip along with instructions to your customers.
 4. Register your extension with vsdbg/vsdbg-ui. On startup, vsdbg/vsdbg-ui will scan for .link files under $HOME/.dotnet/vsdbg-extensions to discover installed extensions. See below for more information.
 5. *VS Code only*: A VS Code extension needs to be registered with VS Code to indicate breakpoints are supported in your language. Here is an example of doing so with the C# extension: [breakpoint registration](https://github.com/OmniSharp/omnisharp-vscode/blob/f1f7096369299bd63aa2b5092d6c209a6349f637/package.json#L1030), [language registration](https://github.com/OmniSharp/omnisharp-vscode/blob/f1f7096369299bd63aa2b5092d6c209a6349f637/package.json#L3612)
+6. *Visual Studio only*: Visual Studio needs a way to map from source file names to language so that the 'Language' column in the call stack window will be correct. To do this, follow the [example in the Iris sample](https://github.com/microsoft/ConcordExtensibilitySamples/blob/defe4a8587f1d8076f9be231eba7be657d1a518e/Iris/IrisExtension/Iris.pkgdef#L18-L60).
 
 ## .vsdbg-config.json files
 

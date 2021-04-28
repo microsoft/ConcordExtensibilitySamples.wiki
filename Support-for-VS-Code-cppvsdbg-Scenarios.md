@@ -10,5 +10,5 @@ Making a Concord extension work in this scenario is very similar to the work for
 
 1. No need to compile for .NET Core / Linux - the Linux part is probably obvious. This is subject to change in the future, but for now at least, any managed code in the vsdbg.exe process will run on the desktop .NET Framework.
 2. No .pkgdef files: Like the .NET Scenario, if you have a .pkgdef file to register a language with the debugger then this needs to be converted to a  .vsdbg-config.json file. One enhancement for native debugging is that a language has a `codeViewCompilerIds` property to specify mappings from code view language enumeration values.
-3. .link files: Link files need to be dropped to %USERPROFILE%\\.vs\\cppdbg\\extensions
+3. .link files: Link files need to be dropped to %USERPROFILE%\\.cppvsdbg\\extensions
 4. To debug your extension, the best option is to attach to the vsdbg.exe process

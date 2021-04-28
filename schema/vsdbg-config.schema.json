@@ -28,9 +28,33 @@
         "name": {
           "type": "string",
           "description": "The name of the language"
+        },
+        "codeViewCompilerIds": {
+          "type": "array",
+          "description": "Optional configuration used to map from S_COMPILE* Windows PDB records into language/vendor GUIDs.",
+          "items": {
+            "$ref": "#/definitions/CodeViewCompilerId"
+          }
         }
       },
       "required": [ "languageId", "vendorId", "name" ]
+    },
+    "CodeViewCompilerId": {
+      "type": "object",
+      "description": "Configuration used to map from S_COMPILE* Windows PDB records into language/vendor GUIDs.",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Language enumeration value which is in the code view record. For example, 0 (CV_CFL_CXX) is used for C++."
+        },
+        "compilerName": {
+          "type": "string",
+          "description": "Name string within the code view record."
+        }
+      },
+      "required": [ "code" ]
     }
   }
 }

@@ -55,3 +55,13 @@ CALL: IDkmProcessLaunchEnvironmentFilter.GetAdditionalEnvironmentVariables (Thre
 RETURN: IDkmProcessLaunchEnvironmentFilter.GetAdditionalEnvironmentVariables (hr = 0x1, ThreadId=23308, TickCount=320453109)
 RETURN: IDkmLaunchResumeProcess.LaunchProcess (hr = 0x0, ThreadId=23308, TickCount=320453109)
 ```
+
+## Logging on Linux or Mac
+
+XAPI Logging is also available on Linux or Mac. To enable it, vsdbg/vsdbg-ui needs to be run from a prompt which has exported the `Concord_EngineDiagEnableState` environment variable. The values of this key are the same as on Windows, so to enable method logging:
+
+```
+export Concord_EngineDiagEnableState=2
+```
+
+The log will be written to `$TMPDIR/vsdebugeng.dll.log` (`/tmp/vsdebugeng.dll.log` if TMPDIR is undefined).

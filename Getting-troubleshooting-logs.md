@@ -58,10 +58,12 @@ RETURN: IDkmLaunchResumeProcess.LaunchProcess (hr = 0x0, ThreadId=23308, TickCou
 
 ## Logging on Linux or Mac
 
-XAPI Logging is also available on Linux or Mac. To enable it, vsdbg/vsdbg-ui needs to be run from a prompt which has exported the `Concord_EngineDiagEnableState` environment variable. The values of this key are the same as on Windows, so to enable method logging:
+Dispatcher logging is also available on Linux or Mac. To enable it, vsdbg/vsdbg-ui needs to be run from a prompt which has exported the `Concord_EngineDiagEnableState` environment variable. The values of this key are the same as on Windows, so to enable method logging:
 
 ```
 export Concord_EngineDiagEnableState=2
 ```
 
 The log will be written to `$TMPDIR/vsdebugeng.dll.log` (`/tmp/vsdebugeng.dll.log` if TMPDIR is undefined).
+
+Note that if you are testing a scenario where vsdbg is automatically spawned (example: SSH Attach to Process in VS) you will want to export this from your automatic login script.

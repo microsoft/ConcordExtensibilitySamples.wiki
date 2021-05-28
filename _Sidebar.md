@@ -18,7 +18,9 @@
 * [.NET language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/CLR-Expression-Evaluators)
 * [Native language EEs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Native-Expression-Evaluators)
 * [Installing Extensions](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Installing-Concord-Extensions)
-* [.NET Cross-Platform (ex: Linux) support](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Support-for-cross-platform-.NET-scenarios)
+* Cross Platform and VS Code scenarios:
+    * [.NET](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Support-for-cross-platform-.NET-scenarios)
+    * [C++](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Support-for-VS-Code-cppvsdbg-Scenarios)
 * Implementing components in native code:
     * [Quick intro to COM](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Quick-Intro-to-COM-for-Concord-development)
     * [AddRef/Release-Semantics](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/AddRef-Release-Semantics)

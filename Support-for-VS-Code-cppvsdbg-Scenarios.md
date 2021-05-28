@@ -1,8 +1,6 @@
-# Work in Progress: This page describes a feature that hasn't been released yet. Details are subject to change.
-
 # Scenario
 
-In addition to powering native (C/C++) debugging in Visual Studio, Concord also can be used in VS Code with the `cppvsdbg` debug adapter from the C/C++ VS Code Extension. Note that this debug adapter is Windows-only. Cross-platform C++ debugging in the C/C++ Extension is done with the `cppdbg` debug adapter and this does NOT involve Concord.
+In addition to powering native (C/C++) debugging in Visual Studio, Concord also can be used in VS Code with the `cppvsdbg` debug adapter from the C/C++ VS Code Extension starting with C++ extension release 1.4.0. Note that this debug adapter is Windows-only. Cross-platform C++ debugging in the C/C++ Extension is done with the `cppdbg` debug adapter and this does NOT involve Concord.
 
 # Making an extension work
 

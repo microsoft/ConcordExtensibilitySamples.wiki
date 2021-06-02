@@ -50,6 +50,8 @@ Localized message text goes here.
 .
 ```
 
+See [docs.microsoft.com](https://docs.microsoft.com/en-us/windows/win32/eventlog/message-text-files) for more information on the syntax of .mc files.
+
 ### Example steps to compile Messages.mc
 
 ```xml
@@ -68,3 +70,5 @@ Localized message text goes here.
     </ResourceCompile>
   </ItemGroup>
 ```
+
+See [docs.microsoft.com](https://docs.microsoft.com/en-us/windows/win32/wes/message-compiler--mc-exe-) for more information on the mc.exe command line arguments.

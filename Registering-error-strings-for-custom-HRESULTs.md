@@ -29,10 +29,8 @@ Where:
 ```
 MessageIdTypedef=HRESULT
 
-SeverityNames=(Success=0x0:STATUS_SEVERITY_SUCCESS
-               Informational=0x1:STATUS_SEVERITY_INFORMATIONAL
-               Warning=0x2:STATUS_SEVERITY_WARNING
-               Error=0x3:STATUS_SEVERITY_ERROR
+SeverityNames=(Success=0x0
+               CoError=0x2
               )
 
 FacilityNames=(ExampleFacility=0x123:FACILITY_EXAMPLE
@@ -44,7 +42,7 @@ FacilityNames=(ExampleFacility=0x123:FACILITY_EXAMPLE
 ;
 
 MessageId=0x1 Facility=ExampleFacility SymbolicName=EXAMPLE_E_ONE
-Severity=Error
+Severity=CoError
 Language=English
 Localized message text goes here.
 .
@@ -58,7 +56,7 @@ See [docs.microsoft.com](https://docs.microsoft.com/en-us/windows/win32/eventlog
   <ItemGroup>
     <CustomBuild Include="Messages.mc">
       <FileType>Document</FileType>
-      <Command>mc.exe -c -b Messages.mc -r $(IntermediateOutputPath) -h $(IntermediateOutputPath)</Command>
+      <Command>mc.exe -b Messages.mc -r $(IntermediateOutputPath) -h $(IntermediateOutputPath)</Command>
       <Outputs>$(IntermediateOutputPath)Messages.rc;$(IntermediateOutputPath)\Messages.h</Outputs>
     </CustomBuild>
   </ItemGroup>

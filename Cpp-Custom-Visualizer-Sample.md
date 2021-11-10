@@ -21,7 +21,7 @@ To run the sample in Visual Studio, open CppCustomVisualizer.sln from the CppCus
 
 1. Ensure you have the [Visual Studio Extension Development workload](https://docs.microsoft.com/en-us/visualstudio/extensibility/installing-the-visual-studio-sdk) installed.
 1. In Solution Explorer, right click on the 'vsix' project and use 'Set As StartUp Project'.
-1. Using the solution/platform configurations drop down menu from the toolbar, make sure that the solution configuration is 'Debug' and the platform is 'x86' (**IMPORTANT will not work if the platform is 'x64', which is the default**).
+1. Using the solution/platform configurations drop down menu from the toolbar, make sure that the solution configuration is 'Debug' and the platform is 'x64'.
 1. If you using Visual Studio 2019 and you want to debug the extension, install the [Microsoft Child Process Debugging Power Tool](https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool).
 1. Hit F5 to launch an experimental instance of Visual Studio under the debugger. NOTE: This project pulls in some NuGet packages so Visual Studio will need to be able to download packages during build.  If downloading packages fails, make sure 'Allow NuGet to download missing packages during build.' from Tools -> Options -> NuGet Package Manager, is checked.
 1. In the Experimental Instance:
@@ -54,8 +54,7 @@ The 'vsix' directory contains a project file used to package the sample into a .
 | File | Description |
 | -------- | --------------- |
 | source.extension.vsixmanifest | Declares metadata about the extension, such as its name, company, and version. |
-| VSIXSourceItems.props | This declares the set of files to be included in the .vsix file for this extension. One important thing to note is that in order to support Visual Studio 2019, this extension needs to provide both an x86-compiled dll and an x64-compiled dll because, as of VS 2019, custom visualizers are usually, but not always loaded in an x64 process. Because of this we declare the dll as a vsix item explicitly rather than using project-to-project references. |
-| Build-x64.targets | As mentioned in the previous item, this extension needs to compile the dll project for both x86 and x64 as part of building the extension. This file contains custom MSBuild targets to do just that. NOTE: make sure that your vsix project is configured to NOT build for x64 through Solution Build Manager or else this will cause an infinite set of builds. |
+| VSIXSourceItems.props | This declares the set of files to be included in the .vsix file for this extension. This could also be done as a project-to-project reference, but because older versions required including multiple architectures, this was packaged this way. In the future, this may be important again, so this structure is maintained, but it is no longer required. |
 
 #### TargetApp Directory
 
@@ -67,7 +66,7 @@ The 'TargetApp' directory contains just an example project that uses FILETIME th
 
 When you 'F5' from your primary Visual Studio instance on the vsix project, it should start up a second 'experimental' instance of Visual Studio, and this experimental instance should load the 'TargetApp' project. If this isn't happening for you, a few troubleshooting steps:
 
-1. Make sure that your startup project is the vsix project, and the solution/platform is Debug/x86.
+1. Make sure that your startup project is the vsix project, and the solution/platform is Debug/x64.
 2. Right click on the vsix project in solution explorer and bring up project properties. Then switch to the 'Debugging' tab, and make sure that the settings are correct:
     * 'Debugger to launch' is `Local Windows Debugger`
     * 'Command' is `$(DevEnvDir)devenv.exe`

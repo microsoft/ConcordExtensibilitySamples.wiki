@@ -4,6 +4,7 @@
 
 **Concord Documentation:**
 * [Overview](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Overview)
+* [Visual Studio 2022 support](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Visual-Studio-2022-support)
 * [Concord Architecture](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Concord-Architecture)
 * [Getting troubleshooting logs](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Getting-troubleshooting-logs)
 * [Tips for debugging extensions](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Tips-for-debugging-extensions)

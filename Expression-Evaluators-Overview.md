@@ -1,4 +1,4 @@
-Expression Evaluators (EEs) are components which are typically implemented by compiler vendors. They allow users to debug in the same language as the code was written. They do this by flavoring various debugger windows, such as the Watch, Call stack, and Function breakpoints to the language of the code.
+Expression Evaluators (EEs) are components which are typically implemented by compiler vendors. They allow users to debug in the same language as the code was written. They do this by flavoring various debugger windows, such as the Watch, Call stack, and Function breakpoints to the language of the code. Generally, expression evaluators and selected based on the language of the call stack frame being inspected.
 
 ## Tasks performed by an Expression Evaluator
 An EE is responsible for performing the following tasks, which are broken down by the user scenarios in which these tasks get invoked. Interface method names are provided in parenthesis, and discussed in other sections of the wiki.

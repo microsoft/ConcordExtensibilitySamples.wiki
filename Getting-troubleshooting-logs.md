@@ -24,6 +24,8 @@ cd /d "%VSINSTALLDIR%\VSSDK\VisualStudioIntegration\Tools\Bin"
 .\SetEngineLogMode.cmd method "%VSINSTALLDIR%"
 ```
 
+If this fails because the VisualStudioIntegration directory is missing, this means that your Visual Studio installation is missing the "Visual Studio extension development" workload. You can add it from the Visual Studio installer.
+
 To restore logging to the default (disabled) state, use `SetEngineLogMode.cmd default "%VSINSTALLDIR%"`.
 
 If you would also like logging for the msvsmon.exe process, [see below](#enable-logging-in-the-msvsmonexe-process).
@@ -33,8 +35,8 @@ If you would also like logging for the msvsmon.exe process, [see below](#enable-
 For either remote debugging, or for local scenarios that require a 64-bit worker process, code will be loaded into msvsmon.exe. If you would like logging from msvsmon.exe you need to manually set the following registry key:
 
 1. Open a command prompt as an administrator
-2. Run: `reg add HKLM\Software\Microsoft\VisualStudio\16.0\Debugger /v EngineDiagEnableState /t REG_DWORD /d 2 /f /reg:32` replacing '16.0' with whatever version of the remote debugger you want.
-3. When you are done, remove the key with: `reg delete HKLM\Software\Microsoft\VisualStudio\16.0\Debugger /v EngineDiagEnableState /reg:32 /f`
+2. Run: `reg add HKLM\Software\Microsoft\VisualStudio\17.0\Debugger /v EngineDiagEnableState /t REG_DWORD /d 2 /f /reg:32` replacing '17.0' with whatever version of the remote debugger you want.
+3. When you are done, remove the key with: `reg delete HKLM\Software\Microsoft\VisualStudio\17.0\Debugger /v EngineDiagEnableState /reg:32 /f`
 
 ## Viewing logs
 

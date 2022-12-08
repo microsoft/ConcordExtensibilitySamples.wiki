@@ -48,9 +48,11 @@ The 'dll' directory contains the Concord extension
 
 | File | Description |
 | -------- | --------------- |
-| _EntryPoint.cpp/.h | The one and only public (exported) class in the sample. In Concord, classes implement interfaces, and Concord calls into these classes through the implemented interfaces. Custom visualizers implement the IDkmCustomVisualizer interface. So _EntryPoint.cpp contains the implementation of this interface, which is the only interesting source code in this sample. |
+| _EntryPoint.cpp/.h | The one and only public (exported) class in the sample. In Concord, classes implement interfaces, and Concord calls into these classes through the implemented interfaces. Custom visualizers implement the IDkmCustomVisualizer interface. So _EntryPoint.cpp contains the implementation of this interface.
 | CppCustomVisualizer.natvis | The C++ Expression Evaluator (EE) uses .natvis files to control how types are formatted. For types formatted with a Custom Visualizer, the only important thing is declare the 'VisualizerId' to indicate which visualizer to use.  |
 | CppCustomVisualizer.vsdconfigxml | CppCustomVisualizer.vsdconfigxml is an XML file which describes the sample component – what classes does it have, which interfaces does each class implement, when should these interfaces be called. The sample’s build process runs a custom tool over this file (vsdconfigtool.exe) which validates this file and turns it into a binary file (CppCustomVisualizer.vsdconfig) which is deployed alongside CppCustomVisualizer.dll. For a custom visualizer, the important thing is to indicate that IDkmCustomVisualizer is implemented with a particular VisualizerId. |
+| RootVisualizer.cpp/.h (CppCustomVisualizer2 only) | The root node of the formatted value. It visualizes its own value and type, and constructs its child nodes. |
+| ChildVisualizer.cpp/.h (CppCustomVisualizer2 only) | A child of the root node. Similar to CRootVisualizer, it visualizes its own value and type, and constructs its child nodes. The key difference is that, it builds its child node using the default visualization in EE, instead of another custom visualizer class. |
 | packages.config, packages.version.props | This project obtains [Concord headers, libs and build tools from nuget.org](https://github.com/Microsoft/ConcordExtensibilitySamples/wiki/Obtaining-the-Concord-API-headers,-libraries,-etc). These two files indicate the version to obtain. |
 
 #### VSIX Directory

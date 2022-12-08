@@ -1,11 +1,3 @@
-This repo contains a [sample C/C++ Custom Visualizer](https://github.com/Microsoft/ConcordExtensibilitySamples/tree/master/CppCustomVisualizer). The sample
-changes how [`FILETIME`](https://docs.microsoft.com/en-us/windows/desktop/api/minwinbase/ns-minwinbase-filetime) variables are formatted so that instead
-of showing up as a pair of unsigned 32-bit values they instead show up as a date and time.
-
-Screenshot:
-
-![Watch Window Screenshot](images/CppCustomVisualizer.PNG)
-
 ## What is a Custom Visualizer?
 The Visual Studio C/C++ Expression Evaluator allows customization of the display of variables in
 the debugger based on the type of that variable (example: change the way CExampleClass variables
@@ -16,13 +8,27 @@ Custom Visualizers are useful when formatting a type is too complicated to be do
 
 Natvis documentation can be found on [docs.microsoft.com](https://docs.microsoft.com/en-us/visualstudio/debugger/create-custom-views-of-native-objects).
 
-## Running the Sample in Visual Studio
-To run the sample in Visual Studio, open CppCustomVisualizer.sln from the CppCustomVisualizer directory.  Then do the following:
+## Sample Custom Visualizers
+
+This repo contains two sample C/C++ Custom Visualizers.
+
+**[Sample Visualizer 1](https://github.com/Microsoft/ConcordExtensibilitySamples/tree/master/CppCustomVisualizer)**: The sample
+changes how [`FILETIME`](https://docs.microsoft.com/en-us/windows/desktop/api/minwinbase/ns-minwinbase-filetime) variables are formatted so that instead
+of showing up as a pair of unsigned 32-bit values they instead show up as a date and time. This is a very basic example, and so is a good place to start. It works by reading the structure directly from the target process using `DkmProcess.ReadMemory` and formatting it.
+
+Screenshot:
+
+![Watch Window Screenshot](images/CppCustomVisualizer.PNG)
+
+**[Sample Visualizer 2](https://github.com/microsoft/ConcordExtensibilitySamples/tree/main/CppCustomVisualizer2)**: This sample visualizers a custom type ([`Sample`](https://github.com/microsoft/ConcordExtensibilitySamples/blob/4df17bd7d572120f0bda2f2f035127d77d6492a3/CppCustomVisualizer2/TargetApp/TargetApp.h#L5)) that contains two `std::vector<int>` and therefore the type layout isn't trivial or permanent. It demonstrates how to utilize the C++ EE to help format the type, and how to add child nodes through a custom visualizer.
+
+## Running either of the samples in Visual Studio
+To run the sample in Visual Studio, open CppCustomVisualizer.sln from the CppCustomVisualizer or CppCustomVisualizer2 directory.  Then do the following:
 
 1. Ensure you have the [Visual Studio Extension Development workload](https://docs.microsoft.com/en-us/visualstudio/extensibility/installing-the-visual-studio-sdk) installed.
 1. In Solution Explorer, right click on the 'vsix' project and use 'Set As StartUp Project'.
 1. Using the solution/platform configurations drop down menu from the toolbar, make sure that the solution configuration is 'Debug' and the platform is 'x64'.
-1. If you using Visual Studio 2019 and you want to debug the extension, install the [Microsoft Child Process Debugging Power Tool](https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool).
+1. If you using Visual Studio 2019 or newer and you want to debug the extension, install the [Microsoft Child Process Debugging Power Tool](https://marketplace.visualstudio.com/items?itemName=vsdbgplat.MicrosoftChildProcessDebuggingPowerTool).
 1. Hit F5 to launch an experimental instance of Visual Studio under the debugger. NOTE: This project pulls in some NuGet packages so Visual Studio will need to be able to download packages during build.  If downloading packages fails, make sure 'Allow NuGet to download missing packages during build.' from Tools -> Options -> NuGet Package Manager, is checked.
 1. In the Experimental Instance:
     * The experimental instance should load the 'TargetApp' project
@@ -58,7 +64,7 @@ The 'vsix' directory contains a project file used to package the sample into a .
 
 #### TargetApp Directory
 
-The 'TargetApp' directory contains just an example project that uses FILETIME that we will debug to show the sample in action.
+The 'TargetApp' directory contains just an example project that uses the types being visualized.
 
 ## Troubleshooting
 

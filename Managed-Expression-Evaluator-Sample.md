@@ -35,7 +35,7 @@ To build TicTacToe.iris:
 Following these steps should have created TicTacToe.dll and TicTacToe.pdb.  We can now try debugging TicTacToe.dll.  To do that follow these steps:
 
 1. Open Iris.sln in Visual Studio (if you don't already have it loaded)
-1. Set IrisExtension as the Startup Project
+1. Set 'vsix' as the Startup Project
 1. Run Visual Studio with the Extension using F5 (or Ctrl-F5 if you don't want to debug).
 1. This should cause a new "Experimental" instance of Visual Studio to start, and for it to open ConcordExtensibilitySamples\Iris\Programs\TicTacToe.csproj. This is a dummy project file that has been configured to launch TicTacToe under the debugger. It is also configured to automatically build it.
 1. Push F10 (step)

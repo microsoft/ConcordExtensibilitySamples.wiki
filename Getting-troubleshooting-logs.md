@@ -1,5 +1,14 @@
 When you are trying to understand if you are missing an interface, or why you code isn't being called, it can be very helpful to enable logging from the dispatcher. This will print out information about what Concord interfaces were invoked, and why that implementation was chosen.
 
+## Enabling logging with Visual Studio 2022 version 17.8 or newer
+
+Visual Studio 2022 version 17.8 integrates logging controls into the command window, for a much easier experience:
+
+1. View->Other Windows->Command Window
+2. To enable at the same level as the previous logging, use: `Debug.SetLogging /DebugEngineAPIMethod`. Additional, verbosity levels are also available.
+
+Logging will be written into a new 'Debugger Logging' output window pane. If you have a debugger attached at the time that the debugger was initialized, it will also write to the 'Debug' output window pane of the attached debugger (either a native or managed debugger). Output from both the Visual Studio and remote debugger (msvsmon.exe) processes will be included in the output.
+ 
 ## Enabling logging in the Experimental Visual Studio instance
 
 By default, if you launch a Visual Studio extensible project, it will fire up a new "Experimental" instance of Visual Studio. This is handy because it means that you can change Visual Studio's behavior without potentially breaking the instance of VS that you are using to develop your extension.

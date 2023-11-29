@@ -28,7 +28,7 @@ To run the sample in Visual Studio, open CppCustomVisualizer.sln from the CppCus
 1. Ensure you have the [Visual Studio Extension Development workload](https://docs.microsoft.com/en-us/visualstudio/extensibility/installing-the-visual-studio-sdk) installed.
 1. In Solution Explorer, right click on the 'vsix' project and use 'Set As StartUp Project'.
 1. Using the solution/platform configurations drop down menu from the toolbar, make sure that the solution configuration is 'Debug' and the platform is 'x64'.
-1. If you using Visual Studio 2019 or newer and you want to debug the extension, setup the Child Process Power Tool. See [instructions](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Tips-for-debugging-extensions) for details.
+1. If you using Visual Studio 2019 or newer and you want to debug the extension, setup the Child Process Power Tool. See [instructions](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Tips-for-debugging-extensions#debugging-extensions-loaded-into-msvsmonexe-processes) for details.
 1. Hit F5 to launch an experimental instance of Visual Studio under the debugger. NOTE: This project pulls in some NuGet packages so Visual Studio will need to be able to download packages during build.  If downloading packages fails, make sure 'Allow NuGet to download missing packages during build.' from Tools -> Options -> NuGet Package Manager, is checked.
 1. In the Experimental Instance:
     * The experimental instance should load the 'TargetApp' project

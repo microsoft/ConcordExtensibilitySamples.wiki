@@ -41,6 +41,9 @@ Following these steps should have created TicTacToe.dll and TicTacToe.pdb.  We c
 1. Push F10 (step)
 1. This should automatically open TicTacToe.iris and you'll be stopped at the "begin" of the main block.
 
+**Troubleshooting note**: 
+If launching the project starts Visual Studio, but the experimental instance doesn't load this sample extension, see [these instructions](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample#troubleshooting-extension-loading) for troubleshooting further.
+
 ### Some things to try with the sample:
 1. Notice that you can set breakpoints, step, and the variable inspection windows are working (Autos window and DataTips require a language service so they will not do anything).
 1. Also notice that advanced features of the debugger such as Set Next Statement, Step into Specific, and Conditional Breakpoints are all available and are flavored in the Iris language.

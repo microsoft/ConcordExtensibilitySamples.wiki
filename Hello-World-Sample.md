@@ -24,7 +24,7 @@ To run the sample in Visual Studio, open HelloWorld.sln from HelloWorld/Cs or He
  1. F10
  1. When the project finishes launching, open the Call stack window and notice that there is now a ‘Hello World’ frame on top.
 
-## Troubleshooting
+## Troubleshooting Extension loading
 If you aren't seeing the "Hello World" frame, check that the build enabled the extension: go to 'Extensions->Manage Extensions...' and see if the extension is installed and enabled. If it isn't:
 * Clean and rebuild your project
 * If this still fails, you can try to clean your experimental instance, clean and rebuild you project. To reset your experimental instance, you can use `CreateExpInstance.exe /Reset /VSInstance=<VSMajorVersion>.<VSMinorVersion>_<InstallationID> /RootSuffix=Exp` where:

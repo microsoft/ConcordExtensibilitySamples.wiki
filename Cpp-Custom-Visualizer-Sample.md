@@ -82,3 +82,5 @@ When you 'F5' from your primary Visual Studio instance on the vsix project, it s
     * 'Working Directory' is `$(ProjectDir)`
 
 If your debugging project settings are different then somehow the project system must have decided to ignore the defaults set in 'vsix.vcxproj'. You could try to force the project system to go back to the defaults by closing your solution, deleting `ConcordExtensibilitySamples\CppCustomVisualizer\vsix\vsix.vcxproj.user` and then reopening the solution. You could also just correct these settings by hand by pasting in these values into project properties.
+
+If Visual Studio starts, but the experimental instance doesn't load this sample extension, see [these instructions](https://github.com/microsoft/ConcordExtensibilitySamples/wiki/Hello-World-Sample#troubleshooting-extension-loading) for troubleshooting further.
